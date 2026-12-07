@@ -53,6 +53,8 @@ function json(dati, status = 200) {
 
 async function statistiche(url, env) {
   if (!env.CF_API_TOKEN) return json({ errore: 'Manca CF_API_TOKEN nelle impostazioni del progetto su Cloudflare.' }, 503);
+  // il token incollato può avere spazi o un a capo in più: si ripulisce
+  const token = String(env.CF_API_TOKEN).replace(/^\s*Bearer\s+/i, '').replace(/\s+/g, '');
   const giorni = Math.min(Math.max(parseInt(url.searchParams.get('giorni') || '7', 10) || 7, 1), 31);
   const fine = new Date();
   const inizio = new Date(fine.getTime() - giorni * 86400000);
@@ -73,7 +75,7 @@ async function statistiche(url, env) {
   try {
     r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, variables: { account: env.ACCOUNT_ID, filtro } }),
     });
   } catch (e) {
