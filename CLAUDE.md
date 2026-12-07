@@ -6,9 +6,9 @@ Rispondi sempre in italiano.
 
 ## Struttura
 - `libri.json`: TUTTI i dati dei libri. È l'unico file da modificare per prezzi, link, stati e testi.
-- `strumenti/genera.py`: rigenera `public/index.html` da `libri.json`. Va lanciato dopo ogni modifica.
-- `strumenti/copertine.py <id> <pdf brossura> <dorso pollici>`: crea fronte, dorso e retro in `public/img/`.
-- `public/`: il sito vero e proprio (index.html, style.css, app.js, img/, fonts/). Solo questa cartella va online.
+- `strumenti/genera.py`: rigenera `public/index.html` e le pagine dei libri `public/libri/<id>.html` da `libri.json`. Va lanciato dopo ogni modifica.
+- `strumenti/copertine.py <id> <pdf brossura> <dorso pollici>`: rende il PDF a 300 dpi e crea copertina (600/1000/1650 px), quarta e anteprima social in `public/img/`.
+- `public/`: il sito vero e proprio (index.html, libri/, style.css, img/, fonts/). Solo questa cartella va online.
 - `wrangler.jsonc`: configurazione Cloudflare (pubblica `./public`).
 
 ## Quando Ettore chiede «aggiorna il sito»
@@ -18,12 +18,12 @@ Rispondi sempre in italiano.
    - `stato`: `disponibile` (con ASIN: compaiono i pulsanti «Acquista su Amazon»), `in-arrivo` (in revisione KDP: prezzi visibili, niente link), `prossimamente` (niente prezzi).
    - `formati`: prezzo **al cliente** con la virgola (es. "14,90") e ASIN di ogni formato.
    - `sito.aggiornato`: data di oggi (compare a piè di pagina accanto ai prezzi).
-   - Nuovo libro: copia un blocco esistente, nuovo `id` (= nome delle immagini), `dorso_pollici`, `colore` (colore del dorso, fa da sfondo alla scheda 3D).
+   - Nuovo libro: copia un blocco esistente, nuovo `id` (= nome delle immagini e della pagina), `dorso_pollici` (serve per ritagliare la copertina).
 4. Prezzi: se possibile verificali su Amazon.it (il browser integrato di Claude blocca Amazon: chiedi a Ettore o usa Claude in Chrome). Altrimenti usa quelli impostati su KDP (doc di stato).
 5. `python3 strumenti/genera.py`, poi controlla la pagina (screenshot desktop e mobile) e fai commit + push su `main`.
 6. Dopo il push Cloudflare pubblica in circa un minuto.
 
 ## Stile (non cambiare senza chiedere)
-Parete verde scuro #22302f, legno dello scaffale, carta #efe7d6, ottone #c9a35e.
-Caratteri: IM Fell English (titoli, corsivo) + Source Serif 4 (testo), ospitati in `public/fonts/` (niente Google Fonts, niente cookie).
-In alto lo scaffale con i dorsi veri dei libri (larghezza proporzionale al dorso KDP); toccando un libro si apre la scheda con il libro in 3D che si può girare.
+Ettore ha chiesto un sito «semplice ma professionale e funzionale» (la prima versione con scaffale e libro 3D è stata scartata: troppo elaborata e immagini sgranate).
+Sfondo bianco, fasce #f5f4f1, testo #1c1c1c, verde #1f4d3f per bottoni e link. Titoli Source Serif 4 (600), testo Inter, ospitati in `public/fonts/` (niente Google Fonts, niente cookie).
+Copertine piatte in alta risoluzione con srcset. Home: apertura con l'ultimo libro disponibile, griglia dei libri, «Chi sono». Pagina libro: copertina e quarta, formati e prezzi con «Acquista su Amazon» in evidenza, descrizione, dettagli, altri libri.

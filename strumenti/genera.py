@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Genera index.html da libri.json.
+"""Genera il sito da libri.json: public/index.html e una pagina per libro in public/libri/<id>.html.
 
 Uso:  python3 strumenti/genera.py
-Le immagini di ogni libro stanno in img/<id>-fronte.webp, -retro.webp, -dorso.webp,
--fronte-piccola.webp (vedi strumenti/copertine.py).
+Immagini di ogni libro in public/img/ (le crea strumenti/copertine.py).
 """
 import json, html, os, datetime
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUB = os.path.join(RADICE, 'public')
 dati = json.load(open(os.path.join(RADICE, 'libri.json'), encoding='utf-8'))
 sito, libri = dati['sito'], dati['libri']
 e = lambda s: html.escape(str(s), quote=True)
@@ -15,192 +15,220 @@ e = lambda s: html.escape(str(s), quote=True)
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
         'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 ag = datetime.date.fromisoformat(sito['aggiornato'])
-data_agg = f"{ag.day} {MESI[ag.month-1]} {ag.year}"
+DATA_AGG = f"{ag.day} {MESI[ag.month - 1]} {ag.year}"
+BASE = sito.get('indirizzo', '').rstrip('/')
 
-STATI = {
-    'disponibile': 'Disponibile su Amazon',
-    'in-arrivo': 'In arrivo su Amazon',
-    'prossimamente': 'Prossimamente',
-}
+STATI = {'disponibile': 'Disponibile', 'in-arrivo': 'In arrivo su Amazon', 'prossimamente': 'Prossimamente'}
+
 
 def amazon(asin):
     return f'https://www.amazon.it/dp/{asin}'
 
+
 def prezzo_min(l):
     p = [float(f['prezzo'].replace(',', '.')) for f in l['formati'] if f['prezzo']]
-    return (f"da {min(p):.2f} €".replace('.', ',')) if p else ''
+    return f"da {min(p):.2f} €".replace('.', ',') if p else ''
 
-def titolo_breve(l):
-    """Titolo + volume per distinguere i libri con lo stesso titolo."""
+
+def parti_titolo(l):
+    """(titolo, riga sotto il titolo): il volume va nella seconda riga."""
     s = l['sottotitolo']
-    if '·' in s:
-        return l['titolo'], s.split('·', 1)[1].strip()
-    return l['titolo'], s
+    return (l['titolo'], s.split('·', 1)[1].strip()) if '·' in s else (l['titolo'], s)
 
-# ---------- scaffale ----------
-ALT_SCAFFALE = 8.5  # pollici: altezza del libro
-dorsi = []
-for l in libri:
-    t, sub = titolo_breve(l)
-    rapporto = l['dorso_pollici'] / ALT_SCAFFALE
-    dorsi.append(
-        f'<a class="dorso" href="#{e(l["id"])}" data-libro="{e(l["id"])}" '
-        f'style="--r:{rapporto:.4f}" aria-label="{e(t)}, {e(sub)}">'
-        f'<img src="img/{e(l["id"])}-dorso.webp" alt="" width="{round(1500*rapporto)}" height="1500" '
-        f'loading="eager" decoding="async"></a>')
-disp = next((l for l in libri if l['stato'] == 'disponibile'), libri[0])
-in_vetrina = (f'<a class="in-vetrina" href="#{e(disp["id"])}" data-libro="{e(disp["id"])}" '
-              f'aria-label="{e(disp["titolo"])}">'
-              f'<img src="img/{e(disp["id"])}-fronte-piccola.webp" alt="" width="540" height="835"></a>')
 
-# ---------- griglia ----------
-carte = []
-for l in libri:
-    t, sub = titolo_breve(l)
-    pm = prezzo_min(l)
-    carte.append(f'''
-      <li class="carta stato-{e(l["stato"])}">
-        <a href="#{e(l["id"])}" data-libro="{e(l["id"])}">
-          <span class="carta-cop"><img src="img/{e(l["id"])}-fronte-piccola.webp" alt="Copertina di {e(t)}, {e(sub)}" width="540" height="835" loading="lazy" decoding="async"></span>
-          <span class="carta-autore">{e(l["autore"])}</span>
-          <span class="carta-titolo">{e(t)}</span>
-          <span class="carta-sub">{e(sub)}</span>
-          <span class="carta-stato">{e(STATI[l["stato"]])}</span>
-          {f'<span class="carta-prezzo">{e(pm)}</span>' if pm and l["stato"] != "prossimamente" else ""}
-        </a>
-      </li>''')
+def copertina(l, pre, sizes, cls='', eager=False):
+    t, sub = parti_titolo(l)
+    i = l['id']
+    return (f'<img class="{cls}" src="{pre}img/{i}-fronte-1000.webp" '
+            f'srcset="{pre}img/{i}-fronte-600.webp 600w, {pre}img/{i}-fronte-1000.webp 1000w, {pre}img/{i}-fronte-1650.webp 1650w" '
+            f'sizes="{sizes}" width="1650" height="2550" alt="{e(f"Copertina di {t}, {sub}")}" '
+            f'{"fetchpriority=high" if eager else "loading=lazy"} decoding="async">')
 
-# ---------- schede ----------
-schede = []
-for l in libri:
-    t, sub = titolo_breve(l)
-    righe = []
-    for f in l['formati']:
-        prezzo = f'{e(f["prezzo"])} €' if f['prezzo'] else ''
-        if l['stato'] == 'disponibile' and f['asin']:
-            azione = (f'<a class="compra" href="{amazon(f["asin"])}" target="_blank" rel="noopener">'
-                      f'Acquista su Amazon</a>')
-        elif l['stato'] == 'in-arrivo':
-            azione = '<span class="attesa">In arrivo</span>'
-        else:
-            azione = '<span class="attesa">Prossimamente</span>'
-        righe.append(f'<li><span class="f-tipo">{e(f["tipo"])}</span>'
-                     f'<span class="f-prezzo">{prezzo}</span>{azione}</li>')
-    desc = ''.join(f'<p>{e(p)}</p>' for p in l['descrizione'])
-    det = ''.join(f'<li>{e(x)}</li>' for x in l['dettagli'])
-    schede.append(f'''
-    <article class="scheda" id="scheda-{e(l["id"])}" data-libro="{e(l["id"])}" data-dorso="{l["dorso_pollici"]}" style="--colore:{e(l["colore"])}" hidden>
-      <div class="palco">
-        <div class="libro3d" style="--d:{l["dorso_pollici"]/5.5:.4f}">
-          <div class="faccia fronte"><img src="img/{e(l["id"])}-fronte.webp" alt="Copertina di {e(t)}" loading="lazy"></div>
-          <div class="faccia retro"><img src="img/{e(l["id"])}-retro.webp" alt="Retro di copertina di {e(t)}" loading="lazy"></div>
-          <div class="faccia costa"><img src="img/{e(l["id"])}-dorso.webp" alt="" loading="lazy"></div>
-          <div class="faccia taglio destra"></div>
-          <div class="faccia taglio sopra"></div>
-          <div class="faccia taglio sotto"></div>
-        </div>
-        <button type="button" class="gira">Mostra il retro</button>
-      </div>
-      <div class="testo">
-        <p class="s-autore">{e(l["autore"])} <span>({e(l["anni_autore"])})</span></p>
-        <h2 class="s-titolo">{e(t)}</h2>
-        <p class="s-sub">{e(sub)}</p>
-        <blockquote class="s-frase">{e(l["frase"])}</blockquote>
-        <div class="s-desc">{desc}</div>
-        <h3 class="s-h">Formati</h3>
-        <ul class="formati">{"".join(righe)}</ul>
-        <ul class="dettagli">{det}<li>Titolo originale: <i>{e(l["originale"])}</i></li></ul>
-      </div>
-    </article>''')
 
-# ---------- dati strutturati ----------
-ld = []
-for l in libri:
-    t, sub = titolo_breve(l)
-    voce = {"@type": "Book", "name": f"{t}. {l['sottotitolo']}", "inLanguage": "it",
-            "author": {"@type": "Person", "name": l['autore']},
-            "translator": {"@type": "Person", "name": "Ettore Borghi"},
-            "numberOfPages": l['pagine'], "image": f"img/{l['id']}-fronte.webp",
-            "description": " ".join(l['descrizione'])}
-    off = [{"@type": "Offer", "price": f['prezzo'].replace(',', '.'), "priceCurrency": "EUR",
-            "url": amazon(f['asin']), "name": f['tipo']}
-           for f in l['formati'] if f['asin'] and f['prezzo'] and l['stato'] == 'disponibile']
-    if off:
-        voce["offers"] = off
-    ld.append(voce)
-ld_json = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)
-
-base = sito.get('indirizzo', '').rstrip('/')
-og_img = f'{base}/img/anteprima-social.jpg' if base else 'img/anteprima-social.jpg'
-
-pagina = f'''<!doctype html>
+def testa(titolo, descrizione, pre, og_img, canonico):
+    og = f'{BASE}/{og_img}' if BASE else og_img
+    can = f'<link rel="canonical" href="{BASE}/{canonico}">\n' if BASE else ''
+    return f'''<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(sito["titolo"])} · {e(sito["sottotitolo"])}</title>
-<meta name="description" content="Spurgeon, Winslow e altri pastori del passato in una traduzione italiana integrale e moderna: devozionali per ogni giorno dell'anno, in brossura, copertina rigida e Kindle su Amazon.">
+<title>{e(titolo)}</title>
+<meta name="description" content="{e(descrizione)}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{e(sito["titolo"])}">
-<meta property="og:description" content="{e(sito["sottotitolo"])}: devozionali per ogni giorno dell'anno, su Amazon.">
-<meta property="og:image" content="{e(og_img)}">
+<meta property="og:title" content="{e(titolo)}">
+<meta property="og:description" content="{e(descrizione)}">
+<meta property="og:image" content="{e(og)}">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#22302f">
-<link rel="icon" href="img/icona.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/im-fell-english-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{ld_json}</script>
+{can}<link rel="icon" href="{pre}img/icona.svg" type="image/svg+xml">
+<link rel="preload" href="{pre}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{pre}style.css">
 </head>
 <body>
-<a class="salta" href="#libri">Vai ai libri</a>
-
-<header class="testata">
-  <section class="intro">
-    <p class="firma">Ettore Borghi</p>
-    <h1>La libreria</h1>
-    <p class="motto">Classici cristiani tradotti in italiano: pastori di ieri, una pagina per ogni giorno dell'anno.</p>
-  </section>
-
-  <section class="scaffale" aria-label="Scaffale dei libri">
-    <div class="ripiano">
-      <div class="fila">{"".join(dorsi)}{in_vetrina}</div>
-      <div class="asse" aria-hidden="true"></div>
-    </div>
-    <p class="suggerimento">Tocca un libro per aprirlo</p>
-  </section>
+<header class="barra">
+  <div class="largo barra-in">
+    <a class="marchio" href="{pre}index.html">Ettore Borghi <span>Libri</span></a>
+    <nav aria-label="Menu principale">
+      <a href="{pre}index.html#libri">I libri</a>
+      <a href="{pre}index.html#chi-sono">Chi sono</a>
+    </nav>
+  </div>
 </header>
+'''
 
-<main>
-  <section class="catalogo" id="libri" aria-labelledby="titolo-libri">
-    <h2 id="titolo-libri">Tutti i libri</h2>
-    <ul class="griglia">{"".join(carte)}
-    </ul>
-  </section>
 
-  <section class="chi" aria-labelledby="titolo-chi">
-    <h2 id="titolo-chi">Chi traduce</h2>
-    <p>Mi chiamo Ettore Borghi. Traduco in italiano classici cristiani di dominio pubblico, da Spurgeon ai puritani, perché tornino a essere letti ogni giorno.</p>
-    <p>Le traduzioni sono integrali, senza tagli né aggiunte, in un italiano di oggi che resta fedele all'originale. I versetti sono tratti dalla Riveduta di Giovanni Luzzi.</p>
-  </section>
-</main>
-
+def piede():
+    return f'''
 <footer class="piede">
-  <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al {data_agg}: Amazon può cambiarli o applicare sconti.</p>
-  <p>© {ag.year} Ettore Borghi</p>
+  <div class="largo">
+    <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al {DATA_AGG}: Amazon può modificarli o applicare sconti.</p>
+    <p>© {ag.year} Ettore Borghi</p>
+  </div>
 </footer>
-
-<dialog class="finestra" aria-label="Scheda del libro">
-  <button type="button" class="chiudi" aria-label="Chiudi la scheda">Chiudi</button>
-  <div class="contenuto"></div>
-</dialog>
-
-<div class="schede" hidden>{"".join(schede)}
-</div>
-
-<script src="app.js" defer></script>
 </body>
 </html>
 '''
-open(os.path.join(RADICE, 'public', 'index.html'), 'w', encoding='utf-8').write(pagina)
-print('index.html generato:', len(libri), 'libri')
+
+
+def carta(l, pre):
+    t, sub = parti_titolo(l)
+    pm = prezzo_min(l) if l['stato'] != 'prossimamente' else ''
+    prezzo = f'<span class="carta-prezzo">{e(pm)}</span>' if pm else ''
+    return f'''
+      <li class="carta">
+        <a href="{pre}libri/{e(l["id"])}.html">
+          <span class="carta-cop">{copertina(l, pre, "(min-width: 64rem) 14rem, (min-width: 40rem) 28vw, 44vw")}</span>
+          <span class="carta-autore">{e(l["autore"])}</span>
+          <span class="carta-titolo">{e(t)}</span>
+          <span class="carta-sub">{e(sub)}</span>
+          <span class="carta-piede"><span class="etichetta et-{e(l["stato"])}">{e(STATI[l["stato"]])}</span>{prezzo}</span>
+        </a>
+      </li>'''
+
+
+# ================= home =================
+novita = next((l for l in libri if l['stato'] == 'disponibile'), libri[0])
+nt, _ = parti_titolo(novita)
+home = testa(f"{sito['titolo']}: {sito['sottotitolo'].lower()}",
+             "Spurgeon, Winslow e altri pastori del passato in traduzione italiana integrale: devozionali per ogni giorno dell'anno, in brossura, copertina rigida e Kindle su Amazon.",
+             '', f'img/{novita["id"]}-social.jpg', '')
+home += f'''
+<main>
+  <section class="apertura">
+    <div class="largo apertura-in">
+      <div class="apertura-testo">
+        <h1>Classici cristiani tradotti in italiano</h1>
+        <p class="lead">Devozionali per ogni giorno dell'anno, scritti da pastori come C. H. Spurgeon e Octavius Winslow. Traduzioni integrali in un italiano di oggi, con i versetti della Riveduta Luzzi.</p>
+        <p><a class="bottone" href="#libri">Vedi i libri</a></p>
+      </div>
+      <a class="apertura-libro" href="libri/{e(novita["id"])}.html">
+        {copertina(novita, '', "(min-width: 64rem) 19rem, 58vw", 'ombra', eager=True)}
+        <span class="didascalia"><strong>{e(nt)}</strong><br>{e(novita["autore"])}, {e(prezzo_min(novita))}</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sezione" id="libri" aria-labelledby="t-libri">
+    <div class="largo">
+      <h2 id="t-libri">I libri</h2>
+      <ul class="griglia">{"".join(carta(l, '') for l in libri)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione chi" id="chi-sono" aria-labelledby="t-chi">
+    <div class="largo stretto">
+      <h2 id="t-chi">Chi sono</h2>
+      <p>Mi chiamo Ettore Borghi. Traduco in italiano classici cristiani di dominio pubblico, da Spurgeon ai puritani, perché tornino a essere letti ogni giorno.</p>
+      <p>Le traduzioni sono integrali, senza tagli né aggiunte, in un italiano di oggi che resta fedele all'originale. I versetti biblici sono tratti dalla Riveduta di Giovanni Luzzi.</p>
+    </div>
+  </section>
+</main>
+'''
+home += piede()
+open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(home)
+
+# ================= pagine dei libri =================
+os.makedirs(os.path.join(PUB, 'libri'), exist_ok=True)
+for l in libri:
+    t, sub = parti_titolo(l)
+    i, pre = l['id'], '../'
+    righe = []
+    for f in l['formati']:
+        if l['stato'] == 'disponibile' and f['asin']:
+            az = f'<a class="bottone" href="{amazon(f["asin"])}" target="_blank" rel="noopener">Acquista su Amazon</a>'
+        elif l['stato'] == 'in-arrivo':
+            az = '<span class="nota">In arrivo</span>'
+        else:
+            az = '<span class="nota">Prossimamente</span>'
+        prezzo = f'{e(f["prezzo"])} €' if f['prezzo'] else ''
+        righe.append(f'<li><span class="f-tipo">{e(f["tipo"])}</span><span class="f-prezzo">{prezzo}</span>{az}</li>')
+    desc = ''.join(f'<p>{e(p)}</p>' for p in l['descrizione'])
+    det = ''.join(f'<li>{e(x)}</li>' for x in l['dettagli'])
+    altri = ''.join(carta(x, pre) for x in libri if x['id'] != i)
+    avviso = {'in-arrivo': '<p class="avviso">Il libro è in pubblicazione su Amazon: i link arriveranno a giorni.</p>',
+              'prossimamente': "<p class=\"avviso\">Il libro è in preparazione: prezzi e link arriveranno all'uscita.</p>"}.get(l['stato'], '')
+    ld = {"@context": "https://schema.org", "@type": "Book", "name": f"{t}. {sub}", "inLanguage": "it",
+          "author": {"@type": "Person", "name": l['autore']}, "translator": {"@type": "Person", "name": "Ettore Borghi"},
+          "numberOfPages": l['pagine'], "description": " ".join(l['descrizione'])}
+    off = [{"@type": "Offer", "name": f['tipo'], "price": f['prezzo'].replace(',', '.'), "priceCurrency": "EUR",
+            "url": amazon(f['asin'])} for f in l['formati'] if f['asin'] and f['prezzo'] and l['stato'] == 'disponibile']
+    if off:
+        ld['offers'] = off
+    breve = " ".join(l['descrizione'])
+    breve = breve if len(breve) < 160 else breve[:155].rsplit(' ', 1)[0] + '…'
+    pg = testa(f"{t}: {sub} · {l['autore']}", breve, pre, f'img/{i}-social.jpg', f'libri/{i}.html')
+    fronte_set = f'{pre}img/{i}-fronte-1000.webp 1000w, {pre}img/{i}-fronte-1650.webp 1650w'
+    retro_set = f'{pre}img/{i}-retro-1000.webp 1000w, {pre}img/{i}-retro-1650.webp 1650w'
+    pg += f'''
+<main class="largo libro">
+  <p class="briciole"><a href="../index.html#libri">Tutti i libri</a></p>
+  <div class="libro-in">
+    <div class="testa-libro">
+      <p class="s-autore">{e(l["autore"])} ({e(l["anni_autore"])})</p>
+      <h1>{e(t)}</h1>
+      <p class="s-sub">{e(sub)}</p>
+    </div>
+    <div class="galleria">
+      <img id="vista" class="ombra" src="{pre}img/{i}-fronte-1000.webp" srcset="{fronte_set}" sizes="(min-width: 64rem) 25rem, 86vw" width="1650" height="2550" alt="Copertina di {e(t)}" fetchpriority="high">
+      <div class="miniature" role="group" aria-label="Scegli la vista">
+        <button type="button" aria-pressed="true" data-srcset="{fronte_set}" data-alt="Copertina di {e(t)}"><img src="{pre}img/{i}-fronte-600.webp" alt="" width="600" height="927">Copertina</button>
+        <button type="button" aria-pressed="false" data-srcset="{retro_set}" data-alt="Quarta di copertina di {e(t)}"><img src="{pre}img/{i}-retro-1000.webp" alt="" width="1000" height="1545" loading="lazy">Quarta</button>
+      </div>
+    </div>
+
+    <div class="scheda">
+      {avviso}
+      <section class="acquisto" aria-labelledby="t-formati">
+        <h2 id="t-formati">Formati e prezzi</h2>
+        <ul class="formati">{"".join(righe)}</ul>
+      </section>
+      <div class="s-desc">{desc}</div>
+      <h2>Dettagli</h2>
+      <ul class="dettagli">{det}<li>Titolo originale: <i>{e(l["originale"])}</i></li></ul>
+    </div>
+  </div>
+
+  <section class="altri" aria-labelledby="t-altri">
+    <h2 id="t-altri">Altri libri</h2>
+    <ul class="griglia">{altri}
+    </ul>
+  </section>
+</main>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script>
+{{
+  const vista = document.getElementById('vista');
+  const bottoni = document.querySelectorAll('.miniature button');
+  bottoni.forEach(b => b.addEventListener('click', () => {{
+    vista.srcset = b.dataset.srcset; vista.src = b.dataset.srcset.split(' ')[0]; vista.alt = b.dataset.alt;
+    bottoni.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }}));
+}}
+</script>
+'''
+    pg += piede()
+    open(os.path.join(PUB, 'libri', f'{i}.html'), 'w', encoding='utf-8').write(pg)
+
+print('Generati: index.html +', len(libri), 'pagine libro')
