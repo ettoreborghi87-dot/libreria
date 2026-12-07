@@ -147,3 +147,19 @@ h1, h2 { font-family: var(--titoli); font-weight: 600; line-height: 1.15; letter
 .piede p { margin: .25rem 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ---------- variante A (7/12): barra, apertura, «Chi sono» e piede in verde scuro; catalogo e pagine libro chiari ---------- */
+.barra { background: rgba(19, 38, 31, .96); border-bottom-color: #13261f; }
+.marchio, .barra nav a { color: #f3efe6; }
+.marchio span { color: #b9b2a2; }
+.barra nav a:hover { color: #e0b25c; }
+.apertura { background: radial-gradient(120% 90% at 80% 20%, #23463b, #13261f 70%); border-bottom: 0; color: #f3efe6; }
+.apertura .lead { color: #d6d0c2; }
+.apertura .bottone { background: #e0b25c; color: #1b1b1b; }
+.apertura .bottone:hover { background: #ecc172; }
+.apertura .didascalia { color: #c9c2b2; }
+.apertura .didascalia strong { color: #fff; }
+.apertura .ombra { box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .7); }
+.chi { background: #13261f; color: #f3efe6; border-top: 0; }
+.chi p { color: #d6d0c2; }
+.piede { background: #0f1f19; color: #a9a291; border-top: 0; }
