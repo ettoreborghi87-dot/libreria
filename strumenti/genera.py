@@ -68,7 +68,7 @@ def testa(titolo, descrizione, pre, og_img, canonico):
 <body>
 <header class="barra">
   <div class="largo barra-in">
-    <a class="marchio" href="{pre}index.html">Ettore Borghi <span>Libri</span></a>
+    <a class="marchio" href="{pre}index.html">Forti in Cristo <span>Libri</span></a>
     <nav aria-label="Menu principale">
       <a href="{pre}index.html#libri">I libri</a>
       <a href="{pre}index.html#chi-sono">Chi sono</a>
@@ -83,7 +83,7 @@ def piede():
 <footer class="piede">
   <div class="largo">
     <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al {DATA_AGG}: Amazon può modificarli o applicare sconti.</p>
-    <p>© {ag.year} Ettore Borghi</p>
+    <p>© {ag.year} Forti in Cristo · Ettore Borghi</p>
   </div>
 </footer>
 </body>
@@ -140,7 +140,7 @@ home += f'''
   <section class="sezione chi" id="chi-sono" aria-labelledby="t-chi">
     <div class="largo stretto">
       <h2 id="t-chi">Chi sono</h2>
-      <p>Mi chiamo Ettore Borghi e sono un cristiano evangelico. Pubblico libri che aiutano a leggere la Bibbia e a camminare con Dio ogni giorno.</p>
+      <p>Mi chiamo Ettore Borghi e sono un cristiano evangelico. Con Forti in Cristo condivido contenuti biblici, e qui pubblico libri che aiutano a leggere la Bibbia e a camminare con Dio ogni giorno.</p>
       <p>Alcuni sono classici della fede che traduco in italiano, come le opere di Spurgeon e di Winslow: traduzioni integrali, in un italiano di oggi, con i versetti della Riveduta di Giovanni Luzzi. Altri sono lavori miei, come i commentari biblici a cui sto lavorando.</p>
     </div>
   </section>

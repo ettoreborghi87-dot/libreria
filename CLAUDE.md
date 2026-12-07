@@ -1,4 +1,4 @@
-# Sito «La libreria» di Ettore Borghi
+# Sito «Forti in Cristo · Libri» di Ettore Borghi
 
 Sito statico che mostra i libri KDP di Ettore (copertine, descrizioni, formati, prezzi, link Amazon).
 Pubblicato su Cloudflare collegato a questo repository: ogni push su `main` va online da solo.
@@ -24,7 +24,7 @@ Rispondi sempre in italiano.
 6. Dopo il push Cloudflare pubblica in circa un minuto.
 
 ## Stile (non cambiare senza chiedere)
-Posizionamento (7/12): non solo traduzioni. Titolo «Libri per la vita cristiana»: devozionali, classici della fede e libri per meditare la Bibbia, scritti o tradotti da Ettore (in futuro anche opere sue, es. commentari ai Salmi).
+Marchio (7/12): «Forti in Cristo» (il ministero di Ettore su Facebook/TikTok) come nome del sito; il nome di Ettore resta in «Chi sono», nelle traduzioni e a piè di pagina. Posizionamento: non solo traduzioni. Titolo «Libri per la vita cristiana»: devozionali, classici della fede e libri per meditare la Bibbia, scritti o tradotti da Ettore (in futuro anche opere sue, es. commentari ai Salmi).
 Ettore ha chiesto un sito «semplice ma professionale e funzionale» (la prima versione con scaffale e libro 3D è stata scartata: troppo elaborata e immagini sgranate).
 Sfondo bianco, fasce #f5f4f1, testo #1c1c1c, verde #1f4d3f per bottoni e link. Titoli Source Serif 4 (600), testo Inter, ospitati in `public/fonts/` (niente Google Fonts, niente cookie).
 Copertine piatte in alta risoluzione con srcset. Home: apertura con l'ultimo libro disponibile, griglia dei libri, «Chi sono». Pagina libro: copertina e quarta, formati e prezzi con «Acquista su Amazon» in evidenza, descrizione, dettagli, altri libri.
