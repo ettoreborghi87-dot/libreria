@@ -9,7 +9,9 @@ Rispondi sempre in italiano.
 - `strumenti/genera.py`: rigenera `public/index.html` e le pagine dei libri `public/libri/<id>.html` da `libri.json`. Va lanciato dopo ogni modifica.
 - `strumenti/copertine.py <id> <pdf brossura> <dorso pollici>`: rende il PDF a 300 dpi e crea copertina (600/1000/1650 px), quarta e anteprima social in `public/img/`.
 - `public/`: il sito vero e proprio (index.html, libri/, style.css, sito.js, img/, fonts/). Solo questa cartella va online.
-- `wrangler.jsonc`: configurazione Cloudflare (pubblica `./public`).
+- `wrangler.jsonc`: configurazione Cloudflare: pubblica `./public` e fa girare `src/worker.js` solo per `/admin` e `/api/*`.
+- `src/worker.js`: pagina privata `/admin` con le statistiche (Cloudflare Web Analytics via API GraphQL), protetta da password (Basic Auth). Segreti impostati da Ettore nel pannello Cloudflare (libreria → Settings → Variables and Secrets): `ADMIN_PASSWORD`, `CF_API_TOKEN` (permesso «Account Analytics: Read»). Non scriverli mai nel repository (è pubblico) e non chiederli in chat. `src/pagine.js` è generato da genera.py (nomi leggibili delle pagine).
+- Accesso nascosto: 5 tocchi su «© … Forti in Cristo» a piè di pagina aprono `/admin` (in `public/sito.js`).
 
 ## Quando Ettore chiede «aggiorna il sito»
 1. Leggi lo stato dei libri nel progetto Claude «Libri Kdp 1» (doc `claude/stato-libri-kdp.md`): titoli, prezzi al cliente, ASIN, cosa è pubblicato.

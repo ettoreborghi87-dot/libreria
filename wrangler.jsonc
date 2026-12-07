@@ -1,6 +1,18 @@
 {
-  // Sito statico su Cloudflare: si pubblica solo la cartella public/
+  // Sito su Cloudflare: i file di public/ + un piccolo Worker per la pagina privata /admin (statistiche)
   "name": "libreria",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/admin", "/admin/*", "/api/*"]
+  },
+  "vars": {
+    "ACCOUNT_ID": "51ddbe33a54839666355a0585d4437e4",
+    "SITE_TAG": "81ca351c1d2c44f5b64049ff6a804499"
+  },
+  "observability": { "enabled": true }
+  // Segreti da impostare dal pannello Cloudflare (Settings → Variables and Secrets), MAI qui:
+  //   ADMIN_PASSWORD, CF_API_TOKEN
 }

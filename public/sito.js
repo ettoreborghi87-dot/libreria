@@ -30,3 +30,15 @@
     bottoni.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   }));
 }
+
+// Accesso nascosto alle statistiche: 5 tocchi di seguito su «© … Forti in Cristo» a fondo pagina
+{
+  const firma = document.querySelector('.firma-piede');
+  let tocchi = 0, timer;
+  if (firma) firma.addEventListener('click', () => {
+    tocchi++;
+    clearTimeout(timer);
+    timer = setTimeout(() => { tocchi = 0; }, 2500);
+    if (tocchi >= 5) { tocchi = 0; location.href = '/admin'; }
+  });
+}

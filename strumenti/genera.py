@@ -110,7 +110,7 @@ def piede(pre):
   <div class="largo">
     {riga}
     <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al {DATA_AGG}: Amazon può modificarli o applicare sconti.</p>
-    <p>© {ag.year} Forti in Cristo · Ettore Borghi</p>
+    <p class="firma-piede">© {ag.year} Forti in Cristo · Ettore Borghi</p>
   </div>
 </footer>
 <script src="{pre}sito.js" defer></script>
@@ -298,5 +298,14 @@ for l in libri:
 '''
     pg += piede(pre)
     open(os.path.join(PUB, 'libri', f'{i}.html'), 'w', encoding='utf-8').write(pg)
+
+# nomi leggibili delle pagine per la pagina /admin delle statistiche
+pagine_js = {'/': 'Home', '/index.html': 'Home'}
+for l in libri:
+    t, sub = parti_titolo(l)
+    for path in (f"/libri/{l['id']}.html", f"/libri/{l['id']}"):
+        pagine_js[path] = f"{t} – {sub}"
+open(os.path.join(RADICE, 'src', 'pagine.js'), 'w', encoding='utf-8').write(
+    '// Generato da strumenti/genera.py: non modificare a mano\nexport default ' + json.dumps(pagine_js, ensure_ascii=False, indent=2) + ';\n')
 
 print('Generati: index.html +', len(libri), 'pagine libro')
