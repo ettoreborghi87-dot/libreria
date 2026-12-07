@@ -111,15 +111,15 @@ def carta(l, pre):
 novita = next((l for l in libri if l['stato'] == 'disponibile'), libri[0])
 nt, _ = parti_titolo(novita)
 home = testa(f"{sito['titolo']}: {sito['sottotitolo'].lower()}",
-             "Spurgeon, Winslow e altri pastori del passato in traduzione italiana integrale: devozionali per ogni giorno dell'anno, in brossura, copertina rigida e Kindle su Amazon.",
+             "Devozionali, classici della fede e libri per meditare la Bibbia, scritti o tradotti da Ettore Borghi. In brossura, copertina rigida e Kindle su Amazon.",
              '', f'img/{novita["id"]}-social.jpg', '')
 home += f'''
 <main>
   <section class="apertura">
     <div class="largo apertura-in">
       <div class="apertura-testo">
-        <h1>Classici cristiani tradotti in italiano</h1>
-        <p class="lead">Devozionali per ogni giorno dell'anno, scritti da pastori come C. H. Spurgeon e Octavius Winslow. Traduzioni integrali in un italiano di oggi, con i versetti della Riveduta Luzzi.</p>
+        <h1>Libri per la vita cristiana</h1>
+        <p class="lead">Devozionali, classici della fede e libri per meditare la Bibbia, scritti o tradotti da Ettore Borghi. In brossura, copertina rigida e Kindle su Amazon.</p>
         <p><a class="bottone" href="#libri">Vedi i libri</a></p>
       </div>
       <a class="apertura-libro" href="libri/{e(novita["id"])}.html">
@@ -140,8 +140,8 @@ home += f'''
   <section class="sezione chi" id="chi-sono" aria-labelledby="t-chi">
     <div class="largo stretto">
       <h2 id="t-chi">Chi sono</h2>
-      <p>Mi chiamo Ettore Borghi. Traduco in italiano classici cristiani di dominio pubblico, da Spurgeon ai puritani, perché tornino a essere letti ogni giorno.</p>
-      <p>Le traduzioni sono integrali, senza tagli né aggiunte, in un italiano di oggi che resta fedele all'originale. I versetti biblici sono tratti dalla Riveduta di Giovanni Luzzi.</p>
+      <p>Mi chiamo Ettore Borghi e sono un cristiano evangelico. Pubblico libri che aiutano a leggere la Bibbia e a camminare con Dio ogni giorno.</p>
+      <p>Alcuni sono classici della fede che traduco in italiano, come le opere di Spurgeon e di Winslow: traduzioni integrali, in un italiano di oggi, con i versetti della Riveduta di Giovanni Luzzi. Altri sono lavori miei, come i commentari biblici a cui sto lavorando.</p>
     </div>
   </section>
 </main>
