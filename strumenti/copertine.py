@@ -22,6 +22,20 @@ with tempfile.TemporaryDirectory() as t:
 px = lambda v: round(v * DPI)
 box = lambda x0, x1: (px(x0), px(SMARG), px(x1), px(SMARG + ALT))
 retro = im.crop(box(SMARG, SMARG + LARG))
+# Il colore del dorso può sconfinare di qualche millimetro sul retro (sul libro stampato gira sulla piega):
+# sul sito si vedrebbe come una riga scura sul bordo destro, quindi si tagliano le colonne più scure della carta.
+import statistics
+g = retro.convert('L')
+fascia = (round(g.height * .15), round(g.height * .45))
+media = lambda x: sum(g.getpixel((x, y)) for y in range(fascia[0], fascia[1], 7)) / len(range(fascia[0], fascia[1], 7))
+carta = statistics.median(media(x) for x in range(g.width - 160, g.width - 60, 4))
+taglio = 0
+while taglio < px(0.2) and media(g.width - 1 - taglio) < carta - 25:
+    taglio += 1
+if taglio:
+    taglio += 3
+    retro = retro.crop((0, 0, retro.width - taglio, retro.height))
+print('retro: tolti', taglio, 'px a destra')
 fronte = im.crop(box(SMARG + LARG + dorso, SMARG + 2 * LARG + dorso))
 
 def salva(img, nome, larg):
