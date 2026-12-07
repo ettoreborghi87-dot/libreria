@@ -57,7 +57,8 @@
         "testo": [
           "Questa è la prima promessa fatta all’uomo caduto. Essa contiene tutto l’Evangelo e l’essenza stessa del patto di grazia. In gran parte si è già adempiuta. La progenie della donna, cioè il nostro Signore Gesù, fu ferita nel calcagno, e fu una ferita terribile. E quanto terribile sarà lo schiacciamento finale del capo del serpente! In sostanza esso è già avvenuto quando Gesù tolse il peccato, vinse la morte e spezzò la potenza di Satana; ma attende un compimento ancora più pieno al secondo avvento del nostro Signore e nel giorno del giudizio. Per noi la promessa è come una profezia: saremo afflitti dalle potenze del male nella parte inferiore della nostra natura, e così feriti nel calcagno; ma trionferemo in Cristo, che pone il Suo piede sul capo dell’antico serpente. Nel corso di quest’anno dovremo forse imparare per esperienza la prima parte di questa promessa, attraverso le tentazioni del diavolo e la durezza degli empi, che sono la sua progenie. Potranno ferirci a tal punto da farci zoppicare per il calcagno dolorante; ma afferriamo la seconda parte del testo, e non ci perderemo d’animo. Rallegriamoci per fede: regneremo ancora in Cristo Gesù, la progenie della donna."
         ]
-      }
+      },
+      "uscita": "2026-12-04"
     },
     {
       "id": "vol1",
@@ -108,11 +109,12 @@
           "Lettore, se credi nel Signore Gesù, entrerai in questa nuova tappa del viaggio consegnandoti di nuovo al Signore. Farai della croce il punto da cui ripartire nella corsa verso il cielo. Comincia quest’anno tornando al «sangue dell’aspersione». In quel sangue c’è vita, e una nuova aspersione sulla tua coscienza infonderà di nuovo vita spirituale alla tua anima. Oh, cominciare l’anno con il cuore spezzato per il peccato, ai piedi della croce dell’Emmanuele, e guardare attraverso quella croce fino al cuore di un Padre che ama e perdona! Non essere in ansia per il futuro: a tutto quel futuro Dio ha già provveduto. «I miei giorni sono in tua mano.» «Gettando su lui ogni vostra sollecitudine, perch’Egli ha cura di voi.» «Getta sull’Eterno il tuo peso, ed egli ti sosterrà.» Sia un anno in cui avanzare di più nella vita spirituale. «Di’ ai figliuoli d’Israele che si mettano in marcia.» Avanti sul sentiero del dovere, avanti sul sentiero della sofferenza, avanti sul sentiero della lotta, avanti sul sentiero della fatica, avanti sul sentiero che porta al riposo e alla gloria eterna! Presto quel riposo sarà raggiunto e quella gloria apparirà. Quest’anno potrebbe essere l’anno del giubileo per la tua anima, l’anno della tua liberazione. Oh, pensiero che scuote e rapisce lo spirito: quest’anno potrei essere in cielo!"
         ]
       },
-      "serie": "pensieri"
+      "serie": "pensieri",
+      "uscita": "2026-12-07"
     },
     {
       "id": "vol2",
-      "stato": "prossimamente",
+      "stato": "disponibile",
       "titolo": "Pensieri del mattino",
       "sottotitolo": "Camminare ogni giorno con Dio · Volume secondo: luglio-dicembre",
       "autore": "Octavius Winslow",
@@ -126,7 +128,6 @@
       "dettagli": [
         "184 meditazioni, da luglio a dicembre",
         "389 pagine, 14 × 21,6 cm",
-        "Brossura, copertina rigida e Kindle",
         "Traduzione integrale di Ettore Borghi"
       ],
       "pagine": 389,
@@ -135,18 +136,18 @@
       "formati": [
         {
           "tipo": "Brossura",
-          "prezzo": "",
-          "asin": ""
+          "prezzo": "14,90",
+          "asin": "B0HV5J2C8H"
         },
         {
           "tipo": "Copertina rigida",
-          "prezzo": "",
-          "asin": ""
+          "prezzo": "21,90",
+          "asin": "B0HV5BMD54"
         },
         {
           "tipo": "Kindle",
-          "prezzo": "",
-          "asin": ""
+          "prezzo": "4,99",
+          "asin": "B0HV5LMK61"
         }
       ],
       "anteprima": {
@@ -159,7 +160,8 @@
           "E non dimentichiamo che è un’azione presente. Non dice che tutte le cose coopereranno al bene, benché anche questo sia altrettanto certo. Dice che tutte le cose cooperano ora al bene. Non è un processo passato né futuro, ma presente. Operano sempre per il bene. L’azione può essere invisibile e silenziosa come il lievito che fermenta nella farina, e tuttavia non meno certa ed efficace. Il regno di Dio non viene nella nostra anima «in maniera da attirar gli sguardi», né vi cresce in tale maniera. E che il bene portato così sull’ala corvina della prova, nascosto così nella nube minacciosa di qualche provvidenza schiacciante, sia immediato o lontano, importa poco: prima o poi compirà la sua missione benefica mandata dal cielo, e allora la prova spiegherà le sue ali scure e volerà via, e il dolore arrotolerà il suo drappo cupo e scomparirà. Le disposizioni dolorose e inspiegabili che in questo momento possono addensarsi e farsi più fitte intorno al tuo sentiero non sono che altrettanti problemi del governo di Dio, che Egli sta risolvendo e porterà a un esito certo, soddisfacente e felice."
         ]
       },
-      "serie": "pensieri"
+      "serie": "pensieri",
+      "uscita": "2026-12-07"
     },
     {
       "id": "completo",

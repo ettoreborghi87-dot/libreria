@@ -139,7 +139,9 @@ def carta(l, pre):
 # ================= home =================
 soc = link_social()
 segui = (f'<p class="segui">Per sapere quando esce un nuovo libro, segui Forti in Cristo su {" e ".join(soc)}.</p>' if soc else '')
-novita = next((l for l in libri if l['stato'] == 'disponibile'), libri[0])
+# in evidenza: l'ultimo libro uscito (a parità di data, quello più in basso nell'elenco)
+disponibili = [(l.get('uscita', ''), n, l) for n, l in enumerate(libri) if l['stato'] == 'disponibile']
+novita = max(disponibili)[2] if disponibili else libri[0]
 nt, _ = parti_titolo(novita)
 home = testa(f"{sito['titolo']}: {sito['sottotitolo'].lower()}",
              "Devozionali, classici della fede e libri per meditare la Bibbia, scritti o tradotti da Ettore Borghi. In brossura, copertina rigida e Kindle su Amazon.",
