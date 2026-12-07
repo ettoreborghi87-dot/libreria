@@ -146,6 +146,26 @@ home += f'''
   </section>
 </main>
 '''
+home += """<script>
+{
+  // I link interni (I libri, Chi sono, Vedi i libri) scorrono la pagina senza aggiungere #libri all'indirizzo,
+  // così chi copia o condivide il link apre sempre il sito dall'inizio.
+  document.querySelectorAll('a[href^="#"], a[href^="index.html#"]').forEach(a => a.addEventListener('click', ev => {
+    const id = a.getAttribute('href').split('#')[1];
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    ev.preventDefault();
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  // Un vecchio link condiviso con #libri: se arriva da fuori dal sito, si parte dall'alto.
+  if (location.hash && !document.referrer.startsWith(location.origin)) {
+    history.replaceState(null, '', location.pathname + location.search);
+    addEventListener('load', () => scrollTo(0, 0));
+    scrollTo(0, 0);
+  }
+}
+</script>
+"""
 home += piede()
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(home)
 
