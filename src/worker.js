@@ -81,9 +81,19 @@ async function statistiche(url, env) {
   } catch (e) {
     return json({ errore: 'Cloudflare non risponde: ' + e.message }, 502);
   }
-  const dati = await r.json().catch(() => null);
-  if (!dati || dati.errors?.length) {
-    return json({ errore: 'Cloudflare ha risposto con un errore: ' + (dati?.errors?.map(x => x.message).join('; ') || r.status) }, 502);
+  const testo = await r.text();
+  let dati = null;
+  try { dati = JSON.parse(testo); } catch {}
+  if (!r.ok || !dati || dati.errors?.length) {
+    // diagnosi senza mai mostrare la chiave: lunghezza e verifica del token presso Cloudflare
+    let verifica = '';
+    try {
+      const v = await fetch('https://api.cloudflare.com/client/v4/user/tokens/verify', { headers: { Authorization: `Bearer ${token}` } });
+      const vj = await v.json().catch(() => ({}));
+      verifica = vj.success ? 'la chiave è valida' : 'la chiave NON è valida (' + (vj.errors?.map(x => x.message).join('; ') || v.status) + ')';
+    } catch { verifica = 'verifica della chiave non riuscita'; }
+    const dettaglio = dati?.errors?.map(x => x.message).join('; ') || testo.slice(0, 160).replace(/\s+/g, ' ');
+    return json({ errore: `Cloudflare ha risposto ${r.status}: ${dettaglio}. Controllo: la chiave ha ${token.length} caratteri (di solito 40) e ${verifica}.` }, 502);
   }
   const acc = dati.data?.viewer?.accounts?.[0] || {};
   const somma = g => ({ viste: g.count || 0, visite: g.sum?.visits || 0 });
