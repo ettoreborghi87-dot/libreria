@@ -91,34 +91,19 @@
       <h2 id="t-chi">Chi sono</h2>
       <p>Mi chiamo Ettore Borghi e sono un cristiano evangelico. Con Forti in Cristo condivido contenuti biblici, e qui pubblico libri che aiutano a leggere la Bibbia e a camminare con Dio ogni giorno.</p>
       <p>Alcuni sono classici della fede che traduco in italiano, come le opere di Spurgeon e di Winslow: traduzioni integrali, in un italiano di oggi, con i versetti della Riveduta di Giovanni Luzzi. Altri sono lavori miei, come i commentari biblici a cui sto lavorando.</p>
+      
     </div>
   </section>
 </main>
-<script>
-{
-  // I link interni (I libri, Chi sono, Vedi i libri) scorrono la pagina senza aggiungere #libri all'indirizzo,
-  // così chi copia o condivide il link apre sempre il sito dall'inizio.
-  document.querySelectorAll('a[href^="#"], a[href^="index.html#"]').forEach(a => a.addEventListener('click', ev => {
-    const id = a.getAttribute('href').split('#')[1];
-    const el = id && document.getElementById(id);
-    if (!el) return;
-    ev.preventDefault();
-    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
-  // Un vecchio link condiviso con #libri: se arriva da fuori dal sito, si parte dall'alto.
-  if (location.hash && !document.referrer.startsWith(location.origin)) {
-    history.replaceState(null, '', location.pathname + location.search);
-    addEventListener('load', () => scrollTo(0, 0));
-    scrollTo(0, 0);
-  }
-}
-</script>
 
 <footer class="piede">
   <div class="largo">
+    
     <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al 7 dicembre 2026: Amazon può modificarli o applicare sconti.</p>
     <p>© 2026 Forti in Cristo · Ettore Borghi</p>
   </div>
 </footer>
+<script src="sito.js" defer></script>
+
 </body>
 </html>

@@ -3,6 +3,8 @@
 @font-face { font-family: "Inter"; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Inter"; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 400; src: url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 400; font-style: italic; src: url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Source Serif"; font-weight: 600; src: url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2"); font-display: swap; }
 
 :root {
@@ -170,3 +172,40 @@ h1, h2 { font-family: var(--titoli); font-weight: 600; line-height: 1.15; letter
 .apertura .bottone:hover { background: #ecc172; }
 .miniature button[aria-pressed="true"] { border-color: #c99a3f; color: #8a6420; box-shadow: 0 0 0 1px #c99a3f; }
 .carta-prezzo { color: #8a6420; }
+
+/* ---------- guida formati, edizioni, anteprima, contatti ---------- */
+.guida { margin-top: .5rem; border-top: 1px solid var(--linea); padding-top: .75rem; font-size: .95rem; }
+.guida summary { cursor: pointer; font-weight: 600; color: var(--verde); }
+.guida ul { margin: .6rem 0 0; padding-left: 1.1rem; color: #3d3d3d; }
+.guida li { margin: .3rem 0; }
+.leggi { margin: 1.25rem 0 0; }
+.leggi a { display: inline-block; font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border: 1px solid var(--verde); border-radius: 6px; }
+.leggi a:hover { background: #eef4f1; }
+.edizioni { margin-top: 2rem; padding: 1.1rem 1.25rem; background: var(--fascia); border-radius: 8px; }
+.edizioni h2 { margin-top: 0; }
+.edizioni p { margin: 0 0 .75rem; color: #3d3d3d; }
+.edizioni ul { list-style: none; margin: 0; padding: 0; }
+.edizioni li { padding: .6rem 0; border-top: 1px solid var(--linea); }
+.edizioni .etichetta { margin-left: .4rem; }
+.ed-det { font-size: .875rem; color: var(--tenue); }
+
+.anteprima { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--linea); }
+.anteprima h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 .4rem; }
+.ant-nota { margin: 0 0 1.5rem; color: var(--tenue); }
+.pagina {
+  max-width: 38rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem);
+  background: #fbf7ee; border: 1px solid #ece4d2; border-radius: 4px;
+  box-shadow: 0 10px 30px -18px rgba(60, 40, 10, .45);
+  font-family: var(--titoli); font-weight: 600; color: #2a2620;
+}
+.pagina p { font-family: "Source Serif", Georgia, serif; font-weight: 400; font-size: 1.1rem; line-height: 1.75; margin: 0 0 1em; }
+@media (min-width: 40rem) { .pagina p { text-align: justify; hyphens: auto; } }
+.pagina .pg-giorno { text-align: center; text-transform: none; letter-spacing: .02em; font-size: .95rem; color: #8a6420; margin-bottom: .6rem; }
+.pagina h3 { text-align: center; font-size: 1.35rem; margin: 0 0 1rem; }
+.pg-versetto { margin: 0 0 1.5rem; text-align: center; }
+.pg-versetto p { font-style: italic; text-align: center; margin: 0; }
+.pg-versetto footer { font-family: "Inter", sans-serif; font-weight: 500; font-size: .85rem; color: var(--tenue); margin-top: .35rem; }
+
+.segui { margin-top: 1.25rem; }
+.segui a, .contatti a { color: #e0b25c; }
+.contatti { color: #d6d0c2; }

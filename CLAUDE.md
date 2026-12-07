@@ -8,7 +8,7 @@ Rispondi sempre in italiano.
 - `libri.json`: TUTTI i dati dei libri. È l'unico file da modificare per prezzi, link, stati e testi.
 - `strumenti/genera.py`: rigenera `public/index.html` e le pagine dei libri `public/libri/<id>.html` da `libri.json`. Va lanciato dopo ogni modifica.
 - `strumenti/copertine.py <id> <pdf brossura> <dorso pollici>`: rende il PDF a 300 dpi e crea copertina (600/1000/1650 px), quarta e anteprima social in `public/img/`.
-- `public/`: il sito vero e proprio (index.html, libri/, style.css, img/, fonts/). Solo questa cartella va online.
+- `public/`: il sito vero e proprio (index.html, libri/, style.css, sito.js, img/, fonts/). Solo questa cartella va online.
 - `wrangler.jsonc`: configurazione Cloudflare (pubblica `./public`).
 
 ## Quando Ettore chiede «aggiorna il sito»
@@ -18,6 +18,8 @@ Rispondi sempre in italiano.
    - `stato`: `disponibile` (con ASIN: compaiono i pulsanti «Acquista su Amazon»), `in-arrivo` (in revisione KDP: prezzi visibili, niente link), `prossimamente` (niente prezzi).
    - `formati`: prezzo **al cliente** con la virgola (es. "14,90") e ASIN di ogni formato.
    - `sito.aggiornato`: data di oggi (compare a piè di pagina accanto ai prezzi).
+   - `anteprima`: la lettura mostrata in «Leggi una pagina» (giorno, titolo facoltativo, versetto, riferimento, paragrafi) presa dalla traduzione del libro (di solito il primo giorno). `serie`: stesso valore per le edizioni della stessa opera (es. `pensieri`) → riquadro «Quale edizione scegliere?».
+   - `sito.facebook`, `sito.tiktok`, `sito.email`: se compilati compaiono in «Chi sono» e a piè di pagina. `sito.analytics_token`: token di Cloudflare Web Analytics (statistiche senza cookie).
    - Nuovo libro: copia un blocco esistente, nuovo `id` (= nome delle immagini e della pagina), `dorso_pollici` (serve per ritagliare la copertina).
 4. Prezzi: se possibile verificali su Amazon.it (il browser integrato di Claude blocca Amazon: chiedi a Ettore o usa Claude in Chrome). Altrimenti usa quelli impostati su KDP (doc di stato).
 5. `python3 strumenti/genera.py`, poi controlla la pagina (screenshot desktop e mobile) e fai commit + push su `main`.

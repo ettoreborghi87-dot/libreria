@@ -48,12 +48,26 @@
       <section class="acquisto" aria-labelledby="t-formati">
         <h2 id="t-formati">Formati e prezzi</h2>
         <ul class="formati"><li><span class="f-tipo">Brossura</span><span class="f-prezzo">14,90 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HV1W7D91" target="_blank" rel="noopener">Acquista su Amazon</a></li><li><span class="f-tipo">Copertina rigida</span><span class="f-prezzo">21,90 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HV2749PW" target="_blank" rel="noopener">Acquista su Amazon</a></li><li><span class="f-tipo">Kindle</span><span class="f-prezzo">6,99 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HV2BLQ78" target="_blank" rel="noopener">Acquista su Amazon</a></li></ul>
+        <details class="guida"><summary>Quale formato scegliere?</summary><ul><li><strong>Brossura</strong>: copertina flessibile, il formato più economico e leggero.</li><li><strong>Copertina rigida</strong>: più robusta e curata, ideale da tenere a lungo o da regalare.</li><li><strong>Kindle</strong>: si legge sul Kindle o con l'app Kindle gratuita su telefono, tablet e computer.</li></ul></details>
       </section>
+      <p class="leggi"><a href="#anteprima">Leggi una pagina del libro</a></p>
       <div class="s-desc"><p>Charles Haddon Spurgeon paragonava ogni promessa di Dio a «un assegno all&#x27;ordine»: una parola da prendere sul serio, da firmare con la fede e da presentare all&#x27;incasso. Con questa immagine, nel 1888, apriva il suo libretto di letture quotidiane.</p><p>Per ogni giorno dell&#x27;anno una promessa della Scrittura, e accanto le parole di un pastore che quelle promesse le aveva messe alla prova di persona, negli anni più duri del suo ministero.</p><p>Una pagina al giorno, per imparare a presentare con fede le promesse di Dio alla banca del Cielo.</p></div>
+      
       <h2>Dettagli</h2>
       <ul class="dettagli"><li>Una lettura per ogni giorno dell&#x27;anno</li><li>392 pagine, 14 × 21,6 cm</li><li>Traduzione integrale di Ettore Borghi</li><li>Titolo originale: <i>Faith&#x27;s Checkbook, 1888</i></li></ul>
     </div>
   </div>
+
+  <section class="anteprima" id="anteprima" aria-labelledby="t-anteprima">
+    <h2 id="t-anteprima">Leggi una pagina</h2>
+    <p class="ant-nota">Dal libro, la lettura del 1 gennaio. </p>
+    <article class="pagina">
+      <p class="pg-giorno">1 gennaio</p>
+      <h3>La prima promessa della Bibbia</h3>
+      <blockquote class="pg-versetto"><p>«E io porrò inimicizia fra te e la donna, e fra la tua progenie e la progenie di lei; questa progenie ti schiaccerà il capo, e tu le ferirai il calcagno.»</p><footer>Genesi 3:15</footer></blockquote>
+      <p>Questa è la prima promessa fatta all’uomo caduto. Essa contiene tutto l’Evangelo e l’essenza stessa del patto di grazia. In gran parte si è già adempiuta. La progenie della donna, cioè il nostro Signore Gesù, fu ferita nel calcagno, e fu una ferita terribile. E quanto terribile sarà lo schiacciamento finale del capo del serpente! In sostanza esso è già avvenuto quando Gesù tolse il peccato, vinse la morte e spezzò la potenza di Satana; ma attende un compimento ancora più pieno al secondo avvento del nostro Signore e nel giorno del giudizio. Per noi la promessa è come una profezia: saremo afflitti dalle potenze del male nella parte inferiore della nostra natura, e così feriti nel calcagno; ma trionferemo in Cristo, che pone il Suo piede sul capo dell’antico serpente. Nel corso di quest’anno dovremo forse imparare per esperienza la prima parte di questa promessa, attraverso le tentazioni del diavolo e la durezza degli empi, che sono la sua progenie. Potranno ferirci a tal punto da farci zoppicare per il calcagno dolorante; ma afferriamo la seconda parte del testo, e non ci perderemo d’animo. Rallegriamoci per fede: regneremo ancora in Cristo Gesù, la progenie della donna.</p>
+    </article>
+  </section>
 
   <section class="altri" aria-labelledby="t-altri">
     <h2 id="t-altri">Altri libri</h2>
@@ -89,22 +103,15 @@
   </section>
 </main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Il libretto degli assegni della fede. Una promessa per ogni giorno dell'anno", "inLanguage": "it", "author": {"@type": "Person", "name": "C. H. Spurgeon"}, "translator": {"@type": "Person", "name": "Ettore Borghi"}, "numberOfPages": 392, "description": "Charles Haddon Spurgeon paragonava ogni promessa di Dio a «un assegno all'ordine»: una parola da prendere sul serio, da firmare con la fede e da presentare all'incasso. Con questa immagine, nel 1888, apriva il suo libretto di letture quotidiane. Per ogni giorno dell'anno una promessa della Scrittura, e accanto le parole di un pastore che quelle promesse le aveva messe alla prova di persona, negli anni più duri del suo ministero. Una pagina al giorno, per imparare a presentare con fede le promesse di Dio alla banca del Cielo.", "offers": [{"@type": "Offer", "name": "Brossura", "price": "14.90", "priceCurrency": "EUR", "url": "https://www.amazon.it/dp/B0HV1W7D91"}, {"@type": "Offer", "name": "Copertina rigida", "price": "21.90", "priceCurrency": "EUR", "url": "https://www.amazon.it/dp/B0HV2749PW"}, {"@type": "Offer", "name": "Kindle", "price": "6.99", "priceCurrency": "EUR", "url": "https://www.amazon.it/dp/B0HV2BLQ78"}]}</script>
-<script>
-{
-  const vista = document.getElementById('vista');
-  const bottoni = document.querySelectorAll('.miniature button');
-  bottoni.forEach(b => b.addEventListener('click', () => {
-    vista.srcset = b.dataset.srcset; vista.src = b.dataset.srcset.split(' ')[0]; vista.alt = b.dataset.alt;
-    bottoni.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  }));
-}
-</script>
 
 <footer class="piede">
   <div class="largo">
+    
     <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al 7 dicembre 2026: Amazon può modificarli o applicare sconti.</p>
     <p>© 2026 Forti in Cristo · Ettore Borghi</p>
   </div>
 </footer>
+<script src="../sito.js" defer></script>
+
 </body>
 </html>

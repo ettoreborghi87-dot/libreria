@@ -78,14 +78,35 @@ def testa(titolo, descrizione, pre, og_img, canonico):
 '''
 
 
-def piede():
+def link_social():
+    v = []
+    if sito.get('facebook'):
+        v.append(f'<a href="{e(sito["facebook"])}" target="_blank" rel="noopener">Facebook</a>')
+    if sito.get('tiktok'):
+        v.append(f'<a href="{e(sito["tiktok"])}" target="_blank" rel="noopener">TikTok</a>')
+    return v
+
+
+def piede(pre):
+    soc = link_social()
+    contatti = []
+    if soc:
+        contatti.append('Forti in Cristo su ' + ' e '.join(soc))
+    if sito.get('email'):
+        contatti.append(f'Scrivimi: <a href="mailto:{e(sito["email"])}">{e(sito["email"])}</a>')
+    riga = f'<p class="contatti">{". ".join(contatti)}</p>' if contatti else ''
+    an = (f"<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+          f"data-cf-beacon='{{\"token\": \"{e(sito['analytics_token'])}\"}}'></script>") if sito.get('analytics_token') else ''
     return f'''
 <footer class="piede">
   <div class="largo">
+    {riga}
     <p>I libri si acquistano su Amazon.it. Prezzi aggiornati al {DATA_AGG}: Amazon può modificarli o applicare sconti.</p>
     <p>© {ag.year} Forti in Cristo · Ettore Borghi</p>
   </div>
 </footer>
+<script src="{pre}sito.js" defer></script>
+{an}
 </body>
 </html>
 '''
@@ -108,6 +129,8 @@ def carta(l, pre):
 
 
 # ================= home =================
+soc = link_social()
+segui = (f'<p class="segui">Per sapere quando esce un nuovo libro, segui Forti in Cristo su {" e ".join(soc)}.</p>' if soc else '')
 novita = next((l for l in libri if l['stato'] == 'disponibile'), libri[0])
 nt, _ = parti_titolo(novita)
 home = testa(f"{sito['titolo']}: {sito['sottotitolo'].lower()}",
@@ -142,31 +165,12 @@ home += f'''
       <h2 id="t-chi">Chi sono</h2>
       <p>Mi chiamo Ettore Borghi e sono un cristiano evangelico. Con Forti in Cristo condivido contenuti biblici, e qui pubblico libri che aiutano a leggere la Bibbia e a camminare con Dio ogni giorno.</p>
       <p>Alcuni sono classici della fede che traduco in italiano, come le opere di Spurgeon e di Winslow: traduzioni integrali, in un italiano di oggi, con i versetti della Riveduta di Giovanni Luzzi. Altri sono lavori miei, come i commentari biblici a cui sto lavorando.</p>
+      {segui}
     </div>
   </section>
 </main>
 '''
-home += """<script>
-{
-  // I link interni (I libri, Chi sono, Vedi i libri) scorrono la pagina senza aggiungere #libri all'indirizzo,
-  // così chi copia o condivide il link apre sempre il sito dall'inizio.
-  document.querySelectorAll('a[href^="#"], a[href^="index.html#"]').forEach(a => a.addEventListener('click', ev => {
-    const id = a.getAttribute('href').split('#')[1];
-    const el = id && document.getElementById(id);
-    if (!el) return;
-    ev.preventDefault();
-    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
-  // Un vecchio link condiviso con #libri: se arriva da fuori dal sito, si parte dall'alto.
-  if (location.hash && !document.referrer.startsWith(location.origin)) {
-    history.replaceState(null, '', location.pathname + location.search);
-    addEventListener('load', () => scrollTo(0, 0));
-    scrollTo(0, 0);
-  }
-}
-</script>
-"""
-home += piede()
+home += piede('')
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(home)
 
 # ================= pagine dei libri =================
@@ -187,6 +191,48 @@ for l in libri:
     desc = ''.join(f'<p>{e(p)}</p>' for p in l['descrizione'])
     det = ''.join(f'<li>{e(x)}</li>' for x in l['dettagli'])
     altri = ''.join(carta(x, pre) for x in libri if x['id'] != i)
+    # «Leggi una pagina»
+    ap = l.get('anteprima')
+    anteprima, leggi = '', ''
+    if ap:
+        nota_ap = ("La stessa lettura apre anche il primo volume." if i == 'completo' else '')
+        tit_ap = f'<h3>{e(ap["titolo"])}</h3>' if ap.get('titolo') else ''
+        corpo_ap = ''.join(f'<p>{e(x)}</p>' for x in ap['testo'])
+        anteprima = f'''
+  <section class="anteprima" id="anteprima" aria-labelledby="t-anteprima">
+    <h2 id="t-anteprima">Leggi una pagina</h2>
+    <p class="ant-nota">Dal libro, la lettura del {e(ap["giorno"])}. {nota_ap}</p>
+    <article class="pagina">
+      <p class="pg-giorno">{e(ap["giorno"])}</p>
+      {tit_ap}
+      <blockquote class="pg-versetto"><p>«{e(ap["versetto"])}»</p><footer>{e(ap["riferimento"])}</footer></blockquote>
+      {corpo_ap}
+    </article>
+  </section>'''
+        leggi = '<p class="leggi"><a href="#anteprima">Leggi una pagina del libro</a></p>'
+    # «Quale formato scegliere?»
+    GUIDA = {'Brossura': 'copertina flessibile, il formato più economico e leggero.',
+             'Copertina rigida': 'più robusta e curata, ideale da tenere a lungo o da regalare.',
+             'Kindle': "si legge sul Kindle o con l'app Kindle gratuita su telefono, tablet e computer."}
+    voci = ''.join(f'<li><strong>{e(f["tipo"])}</strong>: {GUIDA[f["tipo"]]}</li>' for f in l['formati'] if f['tipo'] in GUIDA)
+    guida = (f'<details class="guida"><summary>Quale formato scegliere?</summary><ul>{voci}</ul></details>'
+             if len(l['formati']) > 1 else '')
+    # Le edizioni della stessa opera
+    serie = ''
+    if l.get('serie'):
+        fratelli = [x for x in libri if x.get('serie') == l['serie']]
+        righe_s = []
+        for x in fratelli:
+            xt, xs = parti_titolo(x)
+            stato_x = STATI[x['stato']]
+            nome = f'<strong>{e(xs)}</strong>' if x['id'] == i else f'<a href="{e(x["id"])}.html">{e(xs)}</a>'
+            righe_s.append(f'<li>{nome} <span class="etichetta et-{e(x["stato"])}">{e(stato_x)}</span><br><span class="ed-det">{e(x["dettagli"][0])}</span></li>')
+        serie = f'''
+      <section class="edizioni" aria-labelledby="t-edizioni">
+        <h2 id="t-edizioni">Quale edizione scegliere?</h2>
+        <p>{e(t)} esce in {len(fratelli)} edizioni con la stessa traduzione: i due volumi, uno per semestre, oppure tutto l'anno in un solo libro. Puoi cominciare dal volume del periodo in cui ti trovi.</p>
+        <ul>{"".join(righe_s)}</ul>
+      </section>'''
     avviso = {'in-arrivo': '<p class="avviso">Il libro è in pubblicazione su Amazon: i link arriveranno a giorni.</p>',
               'prossimamente': "<p class=\"avviso\">Il libro è in preparazione: prezzi e link arriveranno all'uscita.</p>"}.get(l['stato'], '')
     ld = {"@context": "https://schema.org", "@type": "Book", "name": f"{t}. {sub}", "inLanguage": "it",
@@ -223,12 +269,16 @@ for l in libri:
       <section class="acquisto" aria-labelledby="t-formati">
         <h2 id="t-formati">Formati e prezzi</h2>
         <ul class="formati">{"".join(righe)}</ul>
+        {guida}
       </section>
+      {leggi}
       <div class="s-desc">{desc}</div>
+      {serie}
       <h2>Dettagli</h2>
       <ul class="dettagli">{det}<li>Titolo originale: <i>{e(l["originale"])}</i></li></ul>
     </div>
   </div>
+{anteprima}
 
   <section class="altri" aria-labelledby="t-altri">
     <h2 id="t-altri">Altri libri</h2>
@@ -237,18 +287,8 @@ for l in libri:
   </section>
 </main>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<script>
-{{
-  const vista = document.getElementById('vista');
-  const bottoni = document.querySelectorAll('.miniature button');
-  bottoni.forEach(b => b.addEventListener('click', () => {{
-    vista.srcset = b.dataset.srcset; vista.src = b.dataset.srcset.split(' ')[0]; vista.alt = b.dataset.alt;
-    bottoni.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  }}));
-}}
-</script>
 '''
-    pg += piede()
+    pg += piede(pre)
     open(os.path.join(PUB, 'libri', f'{i}.html'), 'w', encoding='utf-8').write(pg)
 
 print('Generati: index.html +', len(libri), 'pagine libro')
