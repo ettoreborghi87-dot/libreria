@@ -163,3 +163,10 @@ h1, h2 { font-family: var(--titoli); font-weight: 600; line-height: 1.15; letter
 .chi { background: #13261f; color: #f3efe6; border-top: 0; }
 .chi p { color: #d6d0c2; }
 .piede { background: #0f1f19; color: #a9a291; border-top: 0; }
+
+/* Oro come colore delle azioni in tutto il sito (pulsanti), il verde per testi e link */
+.bottone { background: #e0b25c; color: #1b1b1b; }
+.bottone:hover { background: #d4a443; }
+.apertura .bottone:hover { background: #ecc172; }
+.miniature button[aria-pressed="true"] { border-color: #c99a3f; color: #8a6420; box-shadow: 0 0 0 1px #c99a3f; }
+.carta-prezzo { color: #8a6420; }
