@@ -1,0 +1,232 @@
+/* La libreria di Ettore Borghi */
+
+@font-face { font-family: "Fell"; src: url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Fell"; font-style: italic; src: url(fonts/im-fell-english-latin-400-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Serif"; src: url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-style: italic; src: url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Serif"; font-weight: 600; src: url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --muro: #22302f;        /* parete verde salvia scuro, da biblioteca */
+  --muro-chiaro: #2c3d3b;
+  --legno: #6b4529;
+  --legno-scuro: #3b2516;
+  --carta: #efe7d6;
+  --carta-tenue: #c9bfa9;
+  --ottone: #c9a35e;
+  --inchiostro: #1d2321;
+  --misura: 34rem;
+  --serif-titoli: "Fell", "Iowan Old Style", Georgia, serif;
+  --serif-testo: "Source Serif", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--muro);
+  color: var(--carta);
+  font: 1.0625rem/1.6 var(--serif-testo);
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ottone); outline-offset: 3px; }
+
+.salta { position: absolute; left: -999px; top: 0; background: var(--ottone); color: var(--inchiostro); padding: .5rem 1rem; z-index: 10; }
+.salta:focus { left: 1rem; top: 1rem; }
+
+/* ---------- testata + scaffale ---------- */
+.testata {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 236, 200, .07), transparent 60%),
+    var(--muro);
+  padding: clamp(2.5rem, 7vw, 5rem) 1.25rem 0;
+  overflow: hidden;
+}
+.intro { max-width: 60rem; margin: 0 auto; }
+.firma { margin: 0; font-family: var(--serif-titoli); font-size: 1.25rem; color: var(--ottone); }
+h1 {
+  margin: .1em 0 0;
+  font: italic 400 clamp(3.6rem, 13vw, 8.5rem)/.9 var(--serif-titoli);
+  letter-spacing: -.01em;
+}
+.motto { max-width: 26rem; margin: 1.1rem 0 0; color: var(--carta-tenue); font-size: 1.125rem; }
+
+.scaffale { max-width: 60rem; margin: clamp(2rem, 6vw, 3.5rem) auto 0; }
+.ripiano { --h: clamp(15rem, 44vw, 22rem); position: relative; }
+.fila {
+  display: flex; align-items: flex-end; gap: 2px;
+  padding: 0 4%;
+  height: calc(var(--h) + 1.5rem);
+}
+.dorso {
+  display: block; flex: none;
+  height: var(--h); width: calc(var(--h) * var(--r));
+  min-width: 1.4rem;
+  box-shadow: inset -3px 0 6px rgba(0, 0, 0, .35), inset 2px 0 3px rgba(255, 255, 255, .12), 0 0 1px rgba(0,0,0,.6);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+  overflow: hidden;
+}
+.dorso img { width: 100%; height: 100%; object-fit: cover; }
+.dorso:hover, .dorso:focus-visible { transform: translateY(-.9rem); }
+.in-vetrina {
+  flex: none; margin-left: clamp(1rem, 5vw, 3rem);
+  height: calc(var(--h) * .96); aspect-ratio: 5.5 / 8.5;
+  transform: rotate(-4deg); transform-origin: bottom left;
+  box-shadow: 10px 6px 18px rgba(0, 0, 0, .45);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.in-vetrina img { width: 100%; height: 100%; object-fit: cover; }
+.in-vetrina:hover, .in-vetrina:focus-visible { transform: rotate(-1deg) translateY(-.6rem); }
+.asse {
+  height: 1.4rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 23px, rgba(255,255,255,.04) 23px 25px, transparent 25px 61px),
+    linear-gradient(var(--legno) 0 30%, var(--legno-scuro));
+  box-shadow: 0 1.2rem 1.6rem -.6rem rgba(0, 0, 0, .55);
+  border-top: 1px solid #8a5d39;
+}
+.suggerimento { margin: .9rem 4% 0; padding-bottom: 2.5rem; font-style: italic; color: var(--carta-tenue); font-size: .95rem; }
+
+/* ---------- catalogo ---------- */
+.catalogo { background: var(--carta); color: var(--inchiostro); padding: clamp(3rem, 8vw, 5.5rem) 1.25rem; }
+.catalogo > h2, .griglia { max-width: 60rem; margin-left: auto; margin-right: auto; }
+.catalogo > h2, .chi h2 { font: italic 400 clamp(2.2rem, 6vw, 3.2rem)/1 var(--serif-titoli); margin-top: 0; margin-bottom: 2.25rem; }
+.griglia {
+  list-style: none; padding: 0;
+  display: grid; gap: 2.5rem clamp(1.1rem, 3vw, 1.75rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 38vw), 1fr));
+}
+.carta { min-width: 0; }
+.carta-cop img { width: 100%; }
+.carta a { display: flex; flex-direction: column; text-decoration: none; }
+.carta-cop { display: block; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.2), 6px 10px 22px -8px rgba(40, 25, 10, .45); }
+.carta-autore { font-size: .9rem; color: #6b6150; }
+.carta-titolo { font-family: var(--serif-titoli); font-size: 1.5rem; line-height: 1.1; margin: .1rem 0 .25rem; }
+.carta a:hover .carta-titolo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.carta-sub { font-size: .95rem; line-height: 1.35; color: #4a4336; }
+.carta-stato { margin-top: .6rem; font-size: .9rem; font-weight: 600; color: #3f6b4f; }
+.stato-in-arrivo .carta-stato { color: #8a5a1c; }
+.stato-prossimamente .carta-stato { color: #7c7466; font-weight: 400; font-style: italic; }
+.carta-prezzo { font-size: .9rem; color: #4a4336; }
+
+/* ---------- chi traduce ---------- */
+.chi { max-width: var(--misura); margin: 0 auto; padding: clamp(3rem, 8vw, 5rem) 1.25rem; }
+.chi p { color: var(--carta-tenue); }
+.chi p:first-of-type { color: var(--carta); font-size: 1.2rem; }
+
+.piede { border-top: 1px solid rgba(239, 231, 214, .15); padding: 1.5rem 1.25rem 2.5rem; font-size: .875rem; color: var(--carta-tenue); }
+.piede p { max-width: 60rem; margin: .3rem auto; }
+
+/* ---------- finestra scheda ---------- */
+.finestra {
+  width: min(64rem, 100%); max-width: 100%;
+  height: 100%; max-height: 100%;
+  margin: 0 auto; padding: 0; border: 0;
+  background: var(--carta); color: var(--inchiostro);
+  overscroll-behavior: contain;
+}
+.finestra::backdrop { background: rgba(14, 20, 19, .82); }
+@media (min-width: 52rem) {
+  .finestra { height: auto; max-height: calc(100% - 3rem); margin: 1.5rem auto; }
+}
+.chiudi {
+  position: sticky; top: .75rem; z-index: 3;
+  display: block; margin: .75rem .75rem 0 auto; height: 2.5rem;
+  font: 600 .95rem var(--serif-testo);
+  background: var(--inchiostro); color: var(--carta);
+  border: 0; padding: .55rem 1rem; cursor: pointer;
+}
+.contenuto { margin-top: -3.25rem; }
+.scheda { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .scheda { grid-template-columns: 1fr 1.05fr; } }
+
+.palco {
+  --H: min(52vh, 25rem);
+  background: radial-gradient(85% 70% at 50% 42%, color-mix(in srgb, var(--colore) 78%, #fff), var(--colore) 70%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  padding: 3.5rem 1rem 1.75rem;
+  perspective: 1600px;
+  touch-action: pan-y;
+  user-select: none; -webkit-user-select: none;
+}
+@media (min-width: 52rem) { .palco { --H: 26rem; position: sticky; top: 0; align-self: start; height: min(44rem, calc(100dvh - 3rem)); } }
+
+.libro3d {
+  --W: calc(var(--H) * 5.5 / 8.5);
+  --D: calc(var(--W) * var(--d));
+  position: relative; width: var(--W); height: var(--H);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, 26deg));
+  cursor: grab;
+}
+.libro3d.trascina { cursor: grabbing; }
+.libro3d.anima { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.faccia { position: absolute; top: 0; left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.faccia img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.fronte, .retro { width: var(--W); height: var(--H); }
+.fronte { transform: translateZ(calc(var(--D) / 2)); box-shadow: inset 4px 0 6px -3px rgba(0,0,0,.35); }
+.retro { transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); }
+.costa { width: var(--D); height: var(--H); left: calc((var(--W) - var(--D)) / 2); transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); }
+.taglio { background: repeating-linear-gradient(90deg, #f3ecdc 0 1px, #e2d8c2 1px 2px); }
+.taglio.destra {
+  width: var(--D); height: calc(var(--H) - 6px); top: 3px;
+  left: calc((var(--W) - var(--D)) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--W) / 2 - 3px));
+}
+.taglio.sopra, .taglio.sotto {
+  width: calc(var(--W) - 3px); height: var(--D);
+  top: calc((var(--H) - var(--D)) / 2);
+  background: repeating-linear-gradient(0deg, #f3ecdc 0 1px, #e2d8c2 1px 2px);
+}
+.taglio.sopra { transform: rotateX(90deg) translateZ(calc(var(--H) / 2 - 3px)); }
+.taglio.sotto { transform: rotateX(-90deg) translateZ(calc(var(--H) / 2 - 3px)); }
+
+.gira {
+  font: 600 .95rem var(--serif-testo);
+  background: transparent; color: var(--carta);
+  border: 1px solid rgba(239, 231, 214, .5);
+  padding: .55rem 1.1rem; cursor: pointer;
+}
+.gira:hover { background: rgba(239, 231, 214, .1); }
+
+.testo { padding: 2rem 1.5rem 3rem; max-width: var(--misura); }
+@media (min-width: 52rem) { .testo { padding: 3.5rem 2.5rem 3rem; } }
+.s-autore { margin: 0; color: #6b6150; }
+.s-autore span { white-space: nowrap; }
+.s-titolo { font: 400 clamp(2.3rem, 7vw, 3.1rem)/1 var(--serif-titoli); margin: .2rem 0 .4rem; }
+.s-sub { margin: 0; font-style: italic; color: #4a4336; }
+.s-frase {
+  margin: 1.75rem 0; padding: 0;
+  font: italic 1.45rem/1.3 var(--serif-titoli);
+  color: color-mix(in srgb, var(--colore) 85%, #000);
+}
+.s-frase::before { content: "«"; }
+.s-frase::after { content: "»"; }
+.s-desc p { margin: 0 0 1em; }
+.s-h { font: 400 1.6rem var(--serif-titoli); margin: 2rem 0 .5rem; }
+.formati { list-style: none; padding: 0; margin: 0; border-top: 1px solid #d8cdb5; }
+.formati li {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .35rem 1rem;
+  padding: .85rem 0; border-bottom: 1px solid #d8cdb5;
+}
+.f-tipo { font-weight: 600; }
+.f-prezzo { text-align: right; font-variant-numeric: tabular-nums; }
+.compra, .attesa { grid-column: 1 / -1; }
+.compra {
+  display: block; text-align: center; text-decoration: none;
+  background: var(--inchiostro); color: var(--carta);
+  padding: .7rem 1rem; font-weight: 600;
+}
+.compra:hover { background: color-mix(in srgb, var(--colore) 70%, #000); }
+.attesa { font-style: italic; color: #7c7466; }
+@media (min-width: 30rem) {
+  .formati li { grid-template-columns: 1fr auto auto; }
+  .compra, .attesa { grid-column: auto; min-width: 11rem; }
+}
+.dettagli { margin: 1.75rem 0 0; padding-left: 1.1rem; font-size: .95rem; color: #4a4336; }
+.dettagli li { margin: .2rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dorso, .in-vetrina, .libro3d.anima { transition: none; }
+}

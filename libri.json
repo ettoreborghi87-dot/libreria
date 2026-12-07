@@ -1,0 +1,157 @@
+{
+  "sito": {
+    "titolo": "La libreria di Ettore Borghi",
+    "sottotitolo": "Classici cristiani tradotti in italiano",
+    "indirizzo": "",
+    "aggiornato": "2026-12-07"
+  },
+  "libri": [
+    {
+      "id": "assegni",
+      "stato": "disponibile",
+      "titolo": "Il libretto degli assegni della fede",
+      "sottotitolo": "Una promessa per ogni giorno dell'anno",
+      "autore": "C. H. Spurgeon",
+      "anni_autore": "1834-1892",
+      "originale": "Faith's Checkbook, 1888",
+      "frase": "Le promesse di Dio non scadono mai",
+      "descrizione": [
+        "Charles Haddon Spurgeon paragonava ogni promessa di Dio a «un assegno all'ordine»: una parola da prendere sul serio, da firmare con la fede e da presentare all'incasso. Con questa immagine, nel 1888, apriva il suo libretto di letture quotidiane.",
+        "Per ogni giorno dell'anno una promessa della Scrittura, e accanto le parole di un pastore che quelle promesse le aveva messe alla prova di persona, negli anni più duri del suo ministero.",
+        "Una pagina al giorno, per imparare a presentare con fede le promesse di Dio alla banca del Cielo."
+      ],
+      "dettagli": [
+        "Una lettura per ogni giorno dell'anno",
+        "392 pagine, 14 × 21,6 cm",
+        "Traduzione integrale di Ettore Borghi"
+      ],
+      "pagine": 392,
+      "dorso_pollici": 0.98,
+      "colore": "#1c2225",
+      "formati": [
+        {
+          "tipo": "Brossura",
+          "prezzo": "14,90",
+          "asin": "B0HV1W7D91"
+        },
+        {
+          "tipo": "Copertina rigida",
+          "prezzo": "21,90",
+          "asin": "B0HV2749PW"
+        },
+        {
+          "tipo": "Kindle",
+          "prezzo": "6,99",
+          "asin": "B0HV2BLQ78"
+        }
+      ]
+    },
+    {
+      "id": "vol1",
+      "stato": "in-arrivo",
+      "titolo": "Pensieri del mattino",
+      "sottotitolo": "Camminare ogni giorno con Dio · Volume primo: gennaio-giugno",
+      "autore": "Octavius Winslow",
+      "anni_autore": "1808-1878",
+      "originale": "Morning Thoughts; or, Daily Walking with God, 1856",
+      "frase": "Cominciare la giornata con Dio è il grande segreto per attraversare la giornata con Dio.",
+      "descrizione": [
+        "Per ogni mattina dell'anno, un versetto della Scrittura e una breve meditazione che porta lo sguardo a Cristo. Octavius Winslow, pastore inglese contemporaneo di Spurgeon, scelse queste pagine dalle sue opere e le dispose come letture quotidiane: pagine che consolano nella prova, scaldano il cuore e lo preparano alle fatiche di ogni giorno.",
+        "Questo primo volume accompagna il lettore da gennaio a giugno, con 182 meditazioni. La traduzione è integrale, senza tagli né aggiunte, in un italiano di oggi; i versetti sono tratti dalla Riveduta di Giovanni Luzzi."
+      ],
+      "dettagli": [
+        "182 meditazioni, da gennaio a giugno",
+        "278 pagine, 14 × 21,6 cm",
+        "Con la prefazione dell'autore e una nota del traduttore"
+      ],
+      "pagine": 278,
+      "dorso_pollici": 0.695,
+      "colore": "#0d3b36",
+      "formati": [
+        {
+          "tipo": "Brossura",
+          "prezzo": "12,90",
+          "asin": ""
+        },
+        {
+          "tipo": "Copertina rigida",
+          "prezzo": "19,90",
+          "asin": ""
+        },
+        {
+          "tipo": "Kindle",
+          "prezzo": "4,99",
+          "asin": ""
+        }
+      ]
+    },
+    {
+      "id": "vol2",
+      "stato": "prossimamente",
+      "titolo": "Pensieri del mattino",
+      "sottotitolo": "Camminare ogni giorno con Dio · Volume secondo: luglio-dicembre",
+      "autore": "Octavius Winslow",
+      "anni_autore": "1808-1878",
+      "originale": "Morning Thoughts; or, Daily Walking with God, 1856",
+      "frase": "Cominciare la giornata con Dio è il grande segreto per attraversare la giornata con Dio.",
+      "descrizione": [
+        "Il secondo volume dei Pensieri del mattino completa l'anno: da luglio a dicembre, 184 meditazioni, una per ogni mattina, con un versetto della Scrittura e una pagina che porta lo sguardo a Cristo.",
+        "Stessa traduzione integrale in un italiano di oggi, stessi versetti dalla Riveduta di Giovanni Luzzi."
+      ],
+      "dettagli": [
+        "184 meditazioni, da luglio a dicembre",
+        "389 pagine, 14 × 21,6 cm",
+        "Brossura, copertina rigida e Kindle"
+      ],
+      "pagine": 389,
+      "dorso_pollici": 0.9725,
+      "colore": "#192c52",
+      "formati": [
+        {
+          "tipo": "Brossura",
+          "prezzo": "",
+          "asin": ""
+        },
+        {
+          "tipo": "Copertina rigida",
+          "prezzo": "",
+          "asin": ""
+        },
+        {
+          "tipo": "Kindle",
+          "prezzo": "",
+          "asin": ""
+        }
+      ]
+    },
+    {
+      "id": "completo",
+      "stato": "prossimamente",
+      "titolo": "Pensieri del mattino",
+      "sottotitolo": "Camminare ogni giorno con Dio · Edizione completa: gennaio-dicembre",
+      "autore": "Octavius Winslow",
+      "anni_autore": "1808-1878",
+      "originale": "Morning Thoughts; or, Daily Walking with God, 1856",
+      "frase": "Cominciare la giornata con Dio è il grande segreto per attraversare la giornata con Dio.",
+      "descrizione": [
+        "Tutte le 366 meditazioni dei Pensieri del mattino raccolte in un solo volume, da gennaio a dicembre.",
+        "La stessa traduzione integrale dei due volumi, in un italiano di oggi, con i versetti tratti dalla Riveduta di Giovanni Luzzi."
+      ],
+      "dettagli": [
+        "366 meditazioni, tutto l'anno",
+        "659 pagine, 14 × 21,6 cm",
+        "Solo brossura"
+      ],
+      "pagine": 659,
+      "dorso_pollici": 1.6475,
+      "colore": "#4a2416",
+      "formati": [
+        {
+          "tipo": "Brossura",
+          "prezzo": "",
+          "asin": ""
+        }
+      ]
+    }
+  ]
+}
