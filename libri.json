@@ -48,7 +48,7 @@
     },
     {
       "id": "vol1",
-      "stato": "in-arrivo",
+      "stato": "disponibile",
       "titolo": "Pensieri del mattino",
       "sottotitolo": "Camminare ogni giorno con Dio · Volume primo: gennaio-giugno",
       "autore": "Octavius Winslow",
@@ -72,17 +72,17 @@
         {
           "tipo": "Brossura",
           "prezzo": "12,90",
-          "asin": ""
+          "asin": "B0HV4XSQHH"
         },
         {
           "tipo": "Copertina rigida",
           "prezzo": "19,90",
-          "asin": ""
+          "asin": "B0HV52X2LY"
         },
         {
           "tipo": "Kindle",
           "prezzo": "4,99",
-          "asin": ""
+          "asin": "B0HV55RNZH"
         }
       ]
     },
