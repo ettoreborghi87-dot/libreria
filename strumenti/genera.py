@@ -21,6 +21,14 @@ BASE = sito.get('indirizzo', '').rstrip('/')
 STATI = {'disponibile': 'Disponibile', 'in-arrivo': 'In arrivo su Amazon', 'prossimamente': 'Prossimamente'}
 
 
+def lega(testo):
+    """Testo HTML-escaped con le ultime due parole unite da spazio non divisibile:
+    evita che l'ultima parola resti da sola a capo (anche sui telefoni vecchi)."""
+    t = e(testo)
+    p = t.rsplit(' ', 1)
+    return p[0] + '&nbsp;' + p[1] if len(p) == 2 and len(p[1]) < 14 else t
+
+
 def amazon(asin):
     return f'https://www.amazon.it/dp/{asin}'
 
@@ -188,7 +196,7 @@ for l in libri:
             az = '<span class="nota">Prossimamente</span>'
         prezzo = f'{e(f["prezzo"])} €' if f['prezzo'] else ''
         righe.append(f'<li><span class="f-tipo">{e(f["tipo"])}</span><span class="f-prezzo">{prezzo}</span>{az}</li>')
-    desc = ''.join(f'<p>{e(p)}</p>' for p in l['descrizione'])
+    desc = ''.join(f'<p>{lega(p)}</p>' for p in l['descrizione'])
     det = ''.join(f'<li>{e(x)}</li>' for x in l['dettagli'])
     altri = ''.join(carta(x, pre) for x in libri if x['id'] != i)
     # «Leggi una pagina»
@@ -196,8 +204,8 @@ for l in libri:
     anteprima, leggi = '', ''
     if ap:
         nota_ap = ("La stessa lettura apre anche il primo volume." if i == 'completo' else '')
-        tit_ap = f'<h3>{e(ap["titolo"])}</h3>' if ap.get('titolo') else ''
-        corpo_ap = ''.join(f'<p>{e(x)}</p>' for x in ap['testo'])
+        tit_ap = f'<h3>{lega(ap["titolo"])}</h3>' if ap.get('titolo') else ''
+        corpo_ap = ''.join(f'<p>{lega(x)}</p>' for x in ap['testo'])
         anteprima = f'''
   <section class="anteprima" id="anteprima" aria-labelledby="t-anteprima">
     <h2 id="t-anteprima">Leggi una pagina</h2>
@@ -205,7 +213,7 @@ for l in libri:
     <article class="pagina">
       <p class="pg-giorno">{e(ap["giorno"])}</p>
       {tit_ap}
-      <blockquote class="pg-versetto"><p>«{e(ap["versetto"])}»</p><footer>{e(ap["riferimento"])}</footer></blockquote>
+      <blockquote class="pg-versetto"><p>«{lega(ap["versetto"] + "»")}</p><footer>{e(ap["riferimento"])}</footer></blockquote>
       {corpo_ap}
     </article>
   </section>'''

@@ -209,3 +209,7 @@ h1, h2 { font-family: var(--titoli); font-weight: 600; line-height: 1.15; letter
 .segui { margin-top: 1.25rem; }
 .segui a, .contatti a { color: #e0b25c; }
 .contatti { color: #d6d0c2; }
+
+/* righe più equilibrate dove il browser lo supporta */
+.pg-versetto p, .pagina h3, h1, h2 { text-wrap: balance; }
+.pagina p, .s-desc p, .lead { text-wrap: pretty; }
