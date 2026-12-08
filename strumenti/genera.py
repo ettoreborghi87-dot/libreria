@@ -10,6 +10,7 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(RADICE, 'public')
 dati = json.load(open(os.path.join(RADICE, 'libri.json'), encoding='utf-8'))
 sito, libri = dati['sito'], dati['libri']
+AUTORI = {a['id']: a for a in json.load(open(os.path.join(RADICE, 'autori.json'), encoding='utf-8'))['autori']}
 e = lambda s: html.escape(str(s), quote=True)
 
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
@@ -79,6 +80,7 @@ def testa(titolo, descrizione, pre, og_img, canonico):
     <a class="marchio" href="{pre}index.html">Forti in Cristo <span>Libri</span></a>
     <nav aria-label="Menu principale">
       <a href="{pre}index.html#libri">I libri</a>
+      <a href="{pre}autori/index.html">Autori</a>
       <a href="{pre}index.html#chi-sono">Chi sono</a>
     </nav>
   </div>
@@ -262,7 +264,7 @@ for l in libri:
   <p class="briciole"><a href="../index.html#libri">Tutti i libri</a></p>
   <div class="libro-in">
     <div class="testa-libro">
-      <p class="s-autore">{e(l["autore"])} ({e(l["anni_autore"])})</p>
+      <p class="s-autore"><a href="../autori/{e(l["autore_id"])}.html">{e(l["autore"])}</a> ({e(l["anni_autore"])})</p>
       <h1>{e(t)}</h1>
       <p class="s-sub">{e(sub)}</p>
     </div>
@@ -283,6 +285,7 @@ for l in libri:
       </section>
       {leggi}
       <div class="s-desc">{desc}</div>
+      <p class="chi-era"><a href="../autori/{e(l["autore_id"])}.html">Chi era {e(AUTORI[l["autore_id"]]["nome_breve"])}?</a> Leggi la biografia.</p>
       {serie}
       <h2>Dettagli</h2>
       <ul class="dettagli">{det}<li>Titolo originale: <i>{e(l["originale"])}</i></li></ul>
@@ -301,12 +304,75 @@ for l in libri:
     pg += piede(pre)
     open(os.path.join(PUB, 'libri', f'{i}.html'), 'w', encoding='utf-8').write(pg)
 
+# ================= autori =================
+os.makedirs(os.path.join(PUB, 'autori'), exist_ok=True)
+pre = '../'
+voci = []
+for a_ in AUTORI.values():
+    n = sum(1 for l in libri if l.get('autore_id') == a_['id'])
+    voci.append(f'''
+      <li class="autore-voce">
+        <a href="{e(a_["id"])}.html">
+          <span class="iniziale" aria-hidden="true">{e(a_["nome"].split()[-1][0])}</span>
+          <span class="av-testo"><span class="av-nome">{e(a_["nome"])}</span>
+          <span class="av-anni">{e(a_["anni"])} · {n} {'libro' if n == 1 else 'libri'} in biblioteca</span>
+          <span class="av-riga">{lega(a_["riga"])}</span></span>
+        </a>
+      </li>''')
+pg = testa('Gli autori · Forti in Cristo', 'Chi sono gli autori dei libri di Forti in Cristo: biografie di Charles H. Spurgeon, Octavius Winslow e degli altri pastori e scrittori presenti nella biblioteca.', pre, f'img/{novita["id"]}-social.jpg', 'autori/index.html')
+pg += f'''
+<main class="largo autori">
+  <h1>Gli autori</h1>
+  <p class="lead-autori">Pastori e scrittori dei libri della biblioteca: chi erano, cosa hanno vissuto e perché vale la pena leggerli ancora oggi.</p>
+  <ul class="elenco-autori">{"".join(voci)}
+  </ul>
+</main>
+'''
+pg += piede(pre)
+open(os.path.join(PUB, 'autori', 'index.html'), 'w', encoding='utf-8').write(pg)
+
+for a_ in AUTORI.values():
+    suoi = [l for l in libri if l.get('autore_id') == a_['id']]
+    indice = ''.join(f'<li><a href="#s{k}">{e(sz["titolo"])}</a></li>' for k, sz in enumerate(a_['sezioni']))
+    corpo = ''.join(f'<section id="s{k}"><h2>{e(sz["titolo"])}</h2>' + ''.join(f'<p>{lega(x)}</p>' for x in sz['paragrafi']) + '</section>'
+                    for k, sz in enumerate(a_['sezioni']))
+    descr = a_['riga']
+    pg = testa(f"{a_['nome']} ({a_['anni']}): biografia · Forti in Cristo", descr, pre,
+               f'img/{suoi[0]["id"]}-social.jpg' if suoi else f'img/{novita["id"]}-social.jpg', f"autori/{a_['id']}.html")
+    pg += f'''
+<main class="largo autore">
+  <p class="briciole"><a href="index.html">Tutti gli autori</a></p>
+  <header class="autore-testa">
+    <span class="iniziale grande" aria-hidden="true">{e(a_["nome"].split()[-1][0])}</span>
+    <div>
+      <h1>{e(a_["nome"])}</h1>
+      <p class="autore-anni">{e(a_["anni"])}</p>
+      <p class="autore-riga">{lega(a_["riga"])}</p>
+    </div>
+  </header>
+  <div class="autore-in">
+    <nav class="indice" aria-label="In questa pagina"><p>In questa pagina</p><ul>{indice}<li><a href="#libri-autore">I suoi libri</a></li></ul></nav>
+    <article class="bio">{corpo}</article>
+  </div>
+  <section class="altri" id="libri-autore" aria-labelledby="t-suoi">
+    <h2 id="t-suoi">I libri di {e(a_["nome_breve"])} in biblioteca</h2>
+    <ul class="griglia">{"".join(carta(l, pre) for l in suoi)}
+    </ul>
+  </section>
+</main>
+'''
+    pg += piede(pre)
+    open(os.path.join(PUB, 'autori', f"{a_['id']}.html"), 'w', encoding='utf-8').write(pg)
+
 # nomi leggibili delle pagine per la pagina /admin delle statistiche
 pagine_js = {'/': 'Home', '/index.html': 'Home'}
 for l in libri:
     t, sub = parti_titolo(l)
     for path in (f"/libri/{l['id']}.html", f"/libri/{l['id']}"):
         pagine_js[path] = f"{t} – {sub}"
+pagine_js['/autori/index.html'] = pagine_js['/autori/'] = pagine_js['/autori'] = 'Autori'
+for a_ in AUTORI.values():
+    pagine_js[f"/autori/{a_['id']}.html"] = pagine_js[f"/autori/{a_['id']}"] = f"Autore: {a_['nome']}"
 open(os.path.join(RADICE, 'src', 'pagine.js'), 'w', encoding='utf-8').write(
     '// Generato da strumenti/genera.py: non modificare a mano\nexport default ' + json.dumps(pagine_js, ensure_ascii=False, indent=2) + ';\n')
 

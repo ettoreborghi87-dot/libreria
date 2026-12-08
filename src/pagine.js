@@ -9,5 +9,12 @@ export default {
   "/libri/vol2.html": "Pensieri del mattino – Volume secondo: luglio-dicembre",
   "/libri/vol2": "Pensieri del mattino – Volume secondo: luglio-dicembre",
   "/libri/completo.html": "Pensieri del mattino – Edizione completa: gennaio-dicembre",
-  "/libri/completo": "Pensieri del mattino – Edizione completa: gennaio-dicembre"
+  "/libri/completo": "Pensieri del mattino – Edizione completa: gennaio-dicembre",
+  "/autori/index.html": "Autori",
+  "/autori/": "Autori",
+  "/autori": "Autori",
+  "/autori/spurgeon.html": "Autore: Charles Haddon Spurgeon",
+  "/autori/spurgeon": "Autore: Charles Haddon Spurgeon",
+  "/autori/winslow.html": "Autore: Octavius Winslow",
+  "/autori/winslow": "Autore: Octavius Winslow"
 };
