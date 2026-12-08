@@ -4,7 +4,7 @@
 Uso:  python3 strumenti/genera.py
 Immagini di ogni libro in public/img/ (le crea strumenti/copertine.py).
 """
-import json, html, os, datetime
+import json, html, os, datetime, re
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(RADICE, 'public')
@@ -213,7 +213,7 @@ for l in libri:
         anteprima = f'''
   <section class="anteprima" id="anteprima" aria-labelledby="t-anteprima">
     <h2 id="t-anteprima">Leggi una pagina</h2>
-    <p class="ant-nota">Dal libro, la lettura del {e(ap["giorno"])}. {nota_ap}</p>
+    <p class="ant-nota">Dal libro, la lettura del {e(re.sub(r"^1 ", "1° ", ap["giorno"]))}. {nota_ap}</p>
     <article class="pagina">
       <p class="pg-giorno">{e(ap["giorno"])}</p>
       {tit_ap}
