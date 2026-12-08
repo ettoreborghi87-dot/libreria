@@ -207,7 +207,7 @@ for l in libri:
     ap = l.get('anteprima')
     anteprima, leggi = '', ''
     if ap:
-        nota_ap = ("La stessa lettura apre anche il primo volume." if i == 'completo' else '')
+        nota_ap = ''
         tit_ap = f'<h3>{lega(ap["titolo"])}</h3>' if ap.get('titolo') else ''
         corpo_ap = ''.join(f'<p>{lega(x)}</p>' for x in ap['testo'])
         anteprima = f'''
