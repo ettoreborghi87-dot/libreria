@@ -20,7 +20,7 @@ Rispondi sempre in italiano.
    - `stato`: `disponibile` (con ASIN: compaiono i pulsanti «Acquista su Amazon»), `in-arrivo` (in revisione KDP: prezzi visibili, niente link), `prossimamente` (niente prezzi).
    - `formati`: prezzo **al cliente** con la virgola (es. "14,90") e ASIN di ogni formato.
    - `sito.aggiornato`: data di oggi (compare a piè di pagina accanto ai prezzi).
-   - `anteprima`: la lettura mostrata in «Leggi una pagina» (giorno, titolo facoltativo, versetto, riferimento, paragrafi) presa dalla traduzione del libro (di solito il primo giorno). `serie`: stesso valore per le edizioni della stessa opera (es. `pensieri`) → riquadro «Quale edizione scegliere?».
+   - `anteprima`: la lettura mostrata in «Leggi una pagina» (giorno, titolo facoltativo, versetto, riferimento, paragrafi) presa dalla traduzione del libro (di solito il primo giorno): Winslow da `KDP_Pensieri_del_mattino\traduzione\MM_mese.md`, Spurgeon da `KDP_Assegni_della_fede\traduzione\MM_mese.md` (testi dopo la seconda rilettura di stile dell'8/12). Se Ettore rivede i manoscritti, riallineare anche le anteprime. `serie`: stesso valore per le edizioni della stessa opera (es. `pensieri`) → riquadro «Quale edizione scegliere?».
    - `sito.facebook`, `sito.tiktok`, `sito.email`: se compilati compaiono in «Chi sono» e a piè di pagina. `sito.analytics_token`: token di Cloudflare Web Analytics (statistiche senza cookie).
    - Nuovo libro: copia un blocco esistente, nuovo `id` (= nome delle immagini e della pagina), `dorso_pollici` (serve per ritagliare la copertina).
 4. Prezzi: se possibile verificali su Amazon.it (il browser integrato di Claude blocca Amazon: chiedi a Ettore o usa Claude in Chrome). Altrimenti usa quelli impostati su KDP (doc di stato).
