@@ -3,7 +3,7 @@
     "titolo": "Forti in Cristo · Libri",
     "sottotitolo": "Libri per la vita cristiana",
     "indirizzo": "https://libreria.ettoreborghi87-51d.workers.dev",
-    "aggiornato": "2026-12-07",
+    "aggiornato": "2026-12-15",
     "facebook": "https://www.facebook.com/share/1CMmz3KfCV/",
     "tiktok": "https://www.tiktok.com/@forti.in.cristo",
     "email": "",
@@ -168,7 +168,7 @@
     },
     {
       "id": "completo",
-      "stato": "prossimamente",
+      "stato": "disponibile",
       "titolo": "Pensieri del mattino",
       "sottotitolo": "Camminare ogni giorno con Dio · Edizione completa: gennaio-dicembre",
       "autore": "Octavius Winslow",
@@ -182,7 +182,7 @@
       "dettagli": [
         "366 meditazioni, tutto l'anno",
         "659 pagine, 14 × 21,6 cm",
-        "Solo brossura",
+        "In brossura e Kindle",
         "Traduzione integrale di Ettore Borghi"
       ],
       "pagine": 659,
@@ -191,8 +191,13 @@
       "formati": [
         {
           "tipo": "Brossura",
-          "prezzo": "",
-          "asin": ""
+          "prezzo": "21,90",
+          "asin": "B0HW4HPLMJ"
+        },
+        {
+          "tipo": "Kindle",
+          "prezzo": "7,99",
+          "asin": "B0HW4H355N"
         }
       ],
       "anteprima": {
@@ -206,7 +211,8 @@
         ]
       },
       "serie": "pensieri",
-      "autore_id": "winslow"
+      "autore_id": "winslow",
+      "uscita": "2026-12-14"
     }
   ]
 }
