@@ -9,7 +9,7 @@ Formato 5,5 x 8,5 pollici con 0,125" di smarginatura. Rende il PDF a 300 dpi e c
   <id>-retro-1000.webp, -1650.webp              quarta di copertina
   <id>-social.jpg                               anteprima 1200x630 per Facebook/WhatsApp
 """
-import os, subprocess, sys, tempfile
+import os, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageFilter
 
 DPI, SMARG, LARG, ALT = 300, 0.125, 5.5, 8.5
@@ -17,8 +17,19 @@ ident, pdf, dorso = sys.argv[1], sys.argv[2], float(sys.argv[3])
 radice = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(radice, 'public', 'img')
 with tempfile.TemporaryDirectory() as t:
-    subprocess.run(['pdftoppm', '-r', str(DPI), '-png', '-singlefile', pdf, os.path.join(t, 'c')], check=True)
-    im = Image.open(os.path.join(t, 'c.png')).convert('RGB')
+    if shutil.which('pdftoppm'):
+        subprocess.run(['pdftoppm', '-r', str(DPI), '-png', '-singlefile', pdf, os.path.join(t, 'c')], check=True)
+        im = Image.open(os.path.join(t, 'c.png')).convert('RGB')
+    else:
+        # Senza poppler: le copertine di Ettore sono una sola immagine a tutta pagina, si prende quella.
+        from pypdf import PdfReader
+        pag = PdfReader(pdf).pages[0]
+        attesa = (round(float(pag.mediabox.width) / 72 * DPI), round(float(pag.mediabox.height) / 72 * DPI))
+        if len(pag.images) != 1 or (pag.extract_text() or '').strip():
+            sys.exit('Il PDF non è una sola immagine: serve poppler (pdftoppm).')
+        im = pag.images[0].image.convert('RGB')
+        if abs(im.width - attesa[0]) > 2 or abs(im.height - attesa[1]) > 2:
+            sys.exit(f'Immagine {im.size}, attesa {attesa} a {DPI} dpi: serve poppler.')
 px = lambda v: round(v * DPI)
 box = lambda x0, x1: (px(x0), px(SMARG), px(x1), px(SMARG + ALT))
 retro = im.crop(box(SMARG, SMARG + LARG))
