@@ -257,3 +257,81 @@ html { scroll-padding-top: 5rem; }
   .autore-testa { align-items: flex-start; gap: 1rem; }
   .iniziale.grande { width: 3.5rem; height: 3.5rem; font-size: 1.7rem; }
 }
+
+/* ---------- 25/12/2026: gruppi in home, rimando Mattino/Sera, invito a seguire, accessibilità ---------- */
+.unito { white-space: nowrap; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; }
+
+.salta { position: absolute; left: 1rem; top: -4rem; z-index: 10; background: #e0b25c; color: #1b1b1b; font-weight: 600; padding: .6rem 1rem; border-radius: 6px; }
+.salta:focus { top: .5rem; }
+[tabindex="-1"]:focus { outline: none; }
+.barra :focus-visible, .apertura :focus-visible, .chi :focus-visible, .piede :focus-visible { outline-color: #e0b25c; }
+.barra nav a { padding: .6rem 0; }
+.barra nav a[aria-current] { color: #e0b25c; }
+
+.carta-testo { display: flex; flex-direction: column; flex: 1; }
+
+/* gruppi */
+.gruppo { padding: 2.25rem 0; border-top: 1px solid var(--linea); }
+#libri { padding-bottom: 1.25rem; }
+#libri h2 { margin-bottom: 1.5rem; }
+.gruppo h3 { font: 600 1.45rem/1.2 var(--titoli); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.gruppo-testa { margin-bottom: 1.5rem; }
+.gruppo-testa p { margin: .6rem 0 0; color: #3d3d3d; font-size: .95rem; max-width: 36rem; }
+.gruppo-testa .gruppo-autore { margin-top: .25rem; }
+.gruppo-autore a { display: inline-block; padding: .2rem 0; font-weight: 500; text-underline-offset: 3px; }
+@media (min-width: 40rem) {
+  .volumi .sola { grid-column: 1 / -1; }
+  .volumi .sola a { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.25rem; align-items: start; }
+  .volumi .sola .carta-testo { grid-column: 2 / -1; padding-left: .5rem; }
+  .volumi .sola .carta-titolo { font-size: 1.35rem; }
+  .volumi .sola .carta-cop { margin-bottom: 0; }
+}
+@media (min-width: 64rem) {
+  .gruppo { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; padding: 2.75rem 0; }
+  .gruppo-testa { margin: 0; }
+  .griglia.volumi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .volumi .sola a { gap: 0 2rem; }
+  .chi-in { display: grid; grid-template-columns: 15rem minmax(0, 40rem); gap: 3.5rem; }
+  .chi-in p:first-child { margin-top: .3rem; }
+}
+.carta-desc { margin-top: .8rem; font-size: .95rem; line-height: 1.6; color: #3d3d3d; text-wrap: pretty; }
+.sola .carta-piede { margin-top: 0; padding-top: 1rem; }
+
+/* telefoni: una riga per libro, copertina a sinistra; le edizioni si distinguono meglio */
+@media (max-width: 39.99rem) {
+  .volumi, .elenco { grid-template-columns: 1fr; gap: 1.25rem; }
+  .volumi .carta a, .elenco .carta a { flex-direction: row; gap: 1.1rem; align-items: center; }
+  .volumi .carta-cop, .elenco .carta-cop { flex: none; width: 7rem; margin: 0; }
+  .volumi .carta-piede, .elenco .carta-piede { margin-top: 0; }
+  .volumi .carta-desc { display: none; }
+}
+
+/* libro in arrivo: invito a seguire */
+.avviso p { margin: 0; }
+.avviso p + p { margin-top: .5rem; }
+.avviso-link { display: flex; flex-wrap: wrap; gap: .6rem; }
+.avviso-link a { padding: .45rem 1rem; border: 1px solid #a8752a; border-radius: 6px; color: #5f3c08; font-weight: 600; text-decoration: none; background: #fff8ea; }
+.avviso-link a:hover { background: #fff; }
+.formati li:has(.nota) { grid-template-columns: 1fr auto auto; }
+.formati li:has(.nota) .nota { grid-column: auto; }
+
+/* rimando Mattino / Sera */
+.compagno { display: flex; gap: 1.1rem; align-items: center; margin-top: 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--linea); border-radius: 8px; color: var(--testo); text-decoration: none; }
+.compagno:hover { border-color: #c99a3f; }
+.compagno img { flex: none; width: 4.75rem; border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 6px 14px -8px rgba(0, 0, 0, .35); }
+.comp-testo { display: flex; flex-direction: column; }
+.comp-momento { font-size: .85rem; font-weight: 600; color: #8a6420; }
+.comp-titolo { font: 600 1.2rem/1.25 var(--titoli); margin: .1rem 0 .15rem; }
+.compagno:hover .comp-titolo { color: var(--verde); }
+.compagno .carta-piede { margin: 0; padding-top: .5rem; }
+
+.dopo-lettura { text-align: center; margin: 1.75rem 0 0; }
+.dopo-lettura a, .tutti a { display: inline-block; padding: .4rem 0; font-weight: 600; text-underline-offset: 3px; }
+.tutti { margin: 1.5rem 0 0; }
+
+.ed-nome { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; }
+.ed-nome .etichetta { margin-left: 0; }
+.ed-det { display: block; margin-top: .15rem; }
+@media (max-width: 22rem) { .marchio { font-size: 1rem; white-space: nowrap; } .barra nav { gap: .75rem; } .barra nav a { font-size: .85rem; } }

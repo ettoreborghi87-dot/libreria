@@ -11,6 +11,9 @@
     if (!el) return;
     ev.preventDefault();
     el.scrollIntoView({ behavior: lento ? 'auto' : 'smooth' });
+    // anche chi usa la tastiera o un lettore di schermo si sposta davvero in quel punto
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
   }));
 
   // Un link condiviso con #… che arriva da fuori dal sito: si parte dall'alto.
