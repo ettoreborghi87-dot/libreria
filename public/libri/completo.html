@@ -10,13 +10,17 @@
 <meta property="og:description" content="Tutte le 366 meditazioni dei Pensieri del mattino raccolte in un solo volume, da gennaio a dicembre. La stessa traduzione integrale dei due volumi, in un…">
 <meta property="og:image" content="https://libreria.ettoreborghi87-51d.workers.dev/img/completo-social.jpg">
 <meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#13261f">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://libreria.ettoreborghi87-51d.workers.dev/libri/completo.html">
+<link rel="canonical" href="https://libreria.ettoreborghi87-51d.workers.dev/libri/completo">
+<meta property="og:url" content="https://libreria.ettoreborghi87-51d.workers.dev/libri/completo">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="barra">
   <div class="largo barra-in">
     <a class="marchio" href="../index.html">Forti in Cristo <span>Libri</span></a>
@@ -28,19 +32,19 @@
   </div>
 </header>
 
-<main class="largo libro">
+<main class="largo libro" id="contenuto">
   <p class="briciole"><a href="../index.html#libri">Tutti i libri</a></p>
   <div class="libro-in">
     <div class="testa-libro">
       <p class="s-autore"><a href="../autori/winslow.html">Octavius Winslow</a> (1808-1878)</p>
       <h1>Pensieri del mattino</h1>
-      <p class="s-sub">Edizione completa: gennaio-dicembre</p>
+      <p class="s-sub">Edizione completa: <span class="unito">gennaio-dicembre</span></p>
     </div>
     <div class="galleria">
-      <img id="vista" class="ombra" src="../img/completo-fronte-1000.webp" srcset="../img/completo-fronte-1000.webp 1000w, ../img/completo-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 25rem, 86vw" width="1650" height="2550" alt="Copertina di Pensieri del mattino" fetchpriority="high">
+      <img id="vista" class="ombra" src="../img/completo-fronte-1000.webp" srcset="../img/completo-fronte-600.webp 600w, ../img/completo-fronte-1000.webp 1000w, ../img/completo-fronte-1650.webp 1650w" sizes="(min-width: 37rem) 25rem, 68vw" width="1650" height="2550" alt="Copertina di Pensieri del mattino" fetchpriority="high">
       <div class="miniature" role="group" aria-label="Scegli la vista">
-        <button type="button" aria-pressed="true" data-srcset="../img/completo-fronte-1000.webp 1000w, ../img/completo-fronte-1650.webp 1650w" data-alt="Copertina di Pensieri del mattino"><img src="../img/completo-fronte-600.webp" alt="" width="600" height="927">Copertina</button>
-        <button type="button" aria-pressed="false" data-srcset="../img/completo-retro-1000.webp 1000w, ../img/completo-retro-1650.webp 1650w" data-alt="Quarta di copertina di Pensieri del mattino"><img src="../img/completo-retro-1000.webp" alt="" width="1000" height="1545" loading="lazy">Quarta</button>
+        <button type="button" aria-pressed="true" data-srcset="../img/completo-fronte-600.webp 600w, ../img/completo-fronte-1000.webp 1000w, ../img/completo-fronte-1650.webp 1650w" data-alt="Copertina di Pensieri del mattino"><img src="../img/completo-fronte-160.webp" alt="" width="160" height="247">Copertina</button>
+        <button type="button" aria-pressed="false" data-srcset="../img/completo-retro-1000.webp 1000w, ../img/completo-retro-1650.webp 1650w" data-alt="Quarta di copertina di Pensieri del mattino"><img src="../img/completo-retro-160.webp" alt="" width="160" height="247">Quarta</button>
       </div>
     </div>
 
@@ -48,7 +52,7 @@
       
       <section class="acquisto" aria-labelledby="t-formati">
         <h2 id="t-formati">Formati e prezzi</h2>
-        <ul class="formati"><li><span class="f-tipo">Brossura</span><span class="f-prezzo">21,90 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HW4HPLMJ" target="_blank" rel="noopener">Acquista su Amazon</a></li><li><span class="f-tipo">Kindle</span><span class="f-prezzo">7,99 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HW4H355N" target="_blank" rel="noopener">Acquista su Amazon</a></li></ul>
+        <ul class="formati"><li><span class="f-tipo">Brossura</span><span class="f-prezzo">21,90 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HW4HPLMJ" target="_blank" rel="noopener" aria-label="Acquista su Amazon: Pensieri del mattino, Brossura">Acquista su Amazon</a></li><li><span class="f-tipo">Kindle</span><span class="f-prezzo">7,99 €</span><a class="bottone" href="https://www.amazon.it/dp/B0HW4H355N" target="_blank" rel="noopener" aria-label="Acquista su Amazon: Pensieri del mattino, Kindle">Acquista su Amazon</a></li></ul>
         <details class="guida"><summary>Quale formato scegliere?</summary><ul><li><strong>Brossura</strong>: copertina flessibile, il formato più economico e leggero.</li><li><strong>Kindle</strong>: si legge sul Kindle o con l'app Kindle gratuita su telefono, tablet e computer.</li></ul></details>
       </section>
       <p class="leggi"><a href="#anteprima">Leggi una pagina del libro</a></p>
@@ -58,8 +62,18 @@
       <section class="edizioni" aria-labelledby="t-edizioni">
         <h2 id="t-edizioni">Quale edizione scegliere?</h2>
         <p>Pensieri del mattino esce in 3 edizioni con la stessa traduzione: i due volumi, uno per semestre, oppure tutto l'anno in un solo libro. Puoi cominciare dal volume del periodo in cui ti trovi.</p>
-        <ul><li><a href="vol1.html">Volume primo: gennaio-giugno</a> <span class="etichetta et-disponibile">Disponibile</span><br><span class="ed-det">182 meditazioni, da gennaio a giugno</span></li><li><a href="vol2.html">Volume secondo: luglio-dicembre</a> <span class="etichetta et-disponibile">Disponibile</span><br><span class="ed-det">184 meditazioni, da luglio a dicembre</span></li><li><strong>Edizione completa: gennaio-dicembre</strong> <span class="etichetta et-disponibile">Disponibile</span><br><span class="ed-det">366 meditazioni, tutto l&#x27;anno</span></li></ul>
+        <ul><li><span class="ed-nome"><a href="vol1.html">Volume primo: <span class="unito">gennaio-giugno</span></a> <span class="etichetta et-disponibile">Disponibile</span></span><span class="ed-det">182 meditazioni, da gennaio a giugno · <span class="unito">280 pagine</span> · <span class="unito">da 4,99 €</span></span></li><li><span class="ed-nome"><a href="vol2.html">Volume secondo: <span class="unito">luglio-dicembre</span></a> <span class="etichetta et-disponibile">Disponibile</span></span><span class="ed-det">184 meditazioni, da luglio a dicembre · <span class="unito">389 pagine</span> · <span class="unito">da 4,99 €</span></span></li><li><span class="ed-nome"><strong aria-current="page">Edizione completa: <span class="unito">gennaio-dicembre</span></strong> <span class="etichetta et-disponibile">Disponibile</span></span><span class="ed-det">366 meditazioni, tutto l&#x27;anno · <span class="unito">661 pagine</span> · <span class="unito">da 7,99 €</span></span></li></ul>
       </section>
+      
+      <a class="compagno" href="sera1.html">
+        <img src="../img/sera1-fronte-160.webp" alt="" width="160" height="247" loading="lazy" decoding="async">
+        <span class="comp-testo">
+          <span class="comp-momento">Per la sera</span>
+          <span class="comp-titolo">Pensieri della sera</span>
+          <span class="carta-sub">Volume primo: <span class="unito">gennaio-giugno</span></span>
+          <span class="carta-piede"><span class="etichetta et-in-arrivo">In arrivo su Amazon</span><span class="carta-prezzo">da 4,99 €</span></span>
+        </span>
+      </a>
       <h2>Dettagli</h2>
       <ul class="dettagli"><li>366 meditazioni, tutto l&#x27;anno</li><li>661 pagine, 14 × 21,6 cm</li><li>In brossura e Kindle</li><li>Traduzione integrale di Ettore Borghi</li><li>Titolo originale: <i>Morning Thoughts; or, Daily Walking with God, 1856</i></li></ul>
     </div>
@@ -67,55 +81,43 @@
 
   <section class="anteprima" id="anteprima" aria-labelledby="t-anteprima">
     <h2 id="t-anteprima">Leggi una pagina</h2>
-    <p class="ant-nota">Dal libro, la lettura del 25 dicembre. </p>
+    <p class="ant-nota">Dal libro, la lettura del 25 dicembre.</p>
     <article class="pagina">
       <p class="pg-giorno">25 dicembre</p>
       
       <blockquote class="pg-versetto"><p>«Chi ci separerà dall’amore di&nbsp;Cristo?»</p><footer>Romani 8:35</footer></blockquote>
       <p>Di quale amore parla l’apostolo? Dell’amore del credente per Cristo? Al contrario, è l’amore di Cristo per il credente. E questo modo di vedere la cosa cambia del tutto l’influenza che ha sulla nostra mente. Quale vera soddisfazione e quale reale consolazione può trarre il credente dal contemplare il proprio amore per Cristo, se non in misura assai piccola? È vero: quando ne sente il calore ed è consapevole della sua forza, non può non rallegrarsi di ogni prova, anche la più piccola, dell’opera dello Spirito Santo nella sua anima. Eppure questo non è il fondamento legittimo della sua fiducia, né la vera fonte della sua consolazione. È l’amore di Cristo per lui! Ed è proprio questa la verità di cui la mente cristiana ha bisogno per riposare. A chi indirizzò Paolo in origine questa lettera? Ai santi dell’età antica e sofferente della Chiesa cristiana. E questa verità, l’amore di Cristo per il Suo popolo, era proprio quella adatta a consolarli, rafforzarli e incoraggiarli. Dichiarare che nulla sarebbe riuscito a indurli ad abbandonare Cristo sarebbe stata una ben povera consolazione per persone che avevano visto in altri molte terribili apostasie da Cristo e che spesso avevano scoperto l’opera dello stesso principio in se stesse. Ricordando la decisa affermazione di Pietro: «Quand’anche tutti fossero scandalizzati, io però non lo sarò», e ricordando come il loro Maestro fosse stato rinnegato da uno, tradito da un altro e abbandonato da tutti i Suoi discepoli, avrebbero sentito venir meno il cuore. Ma basta che l’apostolo distolga la loro mente dalla contemplazione del loro amore per Cristo e la volga alla contemplazione dell’amore di Cristo per loro, assicurandoli, sui fondamenti più solidi, che qualunque sofferenza dovessero sopportare e da qualunque tentazione fossero assaliti, nulla sarebbe riuscito a separarli dalla parte che avevano nella realtà, nella compassione e nella costanza di quell’amore: ed ecco che li ha condotti subito al riposo più perfetto. L’affetto di cui parla l’apostolo è dunque l’amore di Dio che è in Cristo&nbsp;Gesù.</p><p>L’amore di Cristo: ecco il nostro tema prezioso! Potremo mai stancarcene? Potremo conoscerne pienamente la grandezza? Potremo contenerne pienamente l’abbondanza? Mai. Le sue profondità non si possono scandagliare, le sue dimensioni non si possono misurare. «Sorpassa ogni conoscenza.» Tutto ciò che Gesù ha fatto per la Sua Chiesa non è stato che il dispiegarsi e l’espressione del Suo amore. Mentre mi dirigo a Betlemme, vedo l’amore incarnato. Seguendo i Suoi passi mentre andava «attorno facendo del bene», vedo l’amore all’opera. Nella casa di Betania vedo l’amore che partecipa al dolore. Accanto alla tomba di Lazzaro vedo l’amore che piange. Mentre entra nei recinti tenebrosi del Getsemani, vedo l’amore che soffre nell’anima. Mentre prosegue verso il Calvario, vedo l’amore che patisce, che sanguina, che spira. Tutta la scena della Sua vita non è che il dispiegarsi del mistero profondo, tremendo e prezioso dell’amore che&nbsp;redime.</p>
     </article>
+    <p class="dopo-lettura"><a href="#t-formati">Vedi formati e prezzi</a></p>
   </section>
 
   <section class="altri" aria-labelledby="t-altri">
     <h2 id="t-altri">Altri libri</h2>
-    <ul class="griglia">
-      <li class="carta">
-        <a href="../libri/assegni.html">
-          <span class="carta-cop"><img class="" src="../img/assegni-fronte-1000.webp" srcset="../img/assegni-fronte-600.webp 600w, ../img/assegni-fronte-1000.webp 1000w, ../img/assegni-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 28vw, 44vw" width="1650" height="2550" alt="Copertina di Il libretto degli assegni della fede, Una promessa per ogni giorno dell&#x27;anno" loading=lazy decoding="async"></span>
-          <span class="carta-autore">C. H. Spurgeon</span>
-          <span class="carta-titolo">Il libretto degli assegni della fede</span>
-          <span class="carta-sub">Una promessa per ogni giorno dell&#x27;anno</span>
-          <span class="carta-piede"><span class="etichetta et-disponibile">Disponibile</span><span class="carta-prezzo">da 6,99 €</span></span>
-        </a>
-      </li>
-      <li class="carta">
-        <a href="../libri/vol1.html">
-          <span class="carta-cop"><img class="" src="../img/vol1-fronte-1000.webp" srcset="../img/vol1-fronte-600.webp 600w, ../img/vol1-fronte-1000.webp 1000w, ../img/vol1-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 28vw, 44vw" width="1650" height="2550" alt="Copertina di Pensieri del mattino, Volume primo: gennaio-giugno" loading=lazy decoding="async"></span>
-          <span class="carta-autore">Octavius Winslow</span>
-          <span class="carta-titolo">Pensieri del mattino</span>
-          <span class="carta-sub">Volume primo: gennaio-giugno</span>
-          <span class="carta-piede"><span class="etichetta et-disponibile">Disponibile</span><span class="carta-prezzo">da 4,99 €</span></span>
-        </a>
-      </li>
-      <li class="carta">
-        <a href="../libri/vol2.html">
-          <span class="carta-cop"><img class="" src="../img/vol2-fronte-1000.webp" srcset="../img/vol2-fronte-600.webp 600w, ../img/vol2-fronte-1000.webp 1000w, ../img/vol2-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 28vw, 44vw" width="1650" height="2550" alt="Copertina di Pensieri del mattino, Volume secondo: luglio-dicembre" loading=lazy decoding="async"></span>
-          <span class="carta-autore">Octavius Winslow</span>
-          <span class="carta-titolo">Pensieri del mattino</span>
-          <span class="carta-sub">Volume secondo: luglio-dicembre</span>
-          <span class="carta-piede"><span class="etichetta et-disponibile">Disponibile</span><span class="carta-prezzo">da 4,99 €</span></span>
-        </a>
-      </li>
+    <ul class="griglia elenco">
       <li class="carta">
         <a href="../libri/sera1.html">
-          <span class="carta-cop"><img class="" src="../img/sera1-fronte-1000.webp" srcset="../img/sera1-fronte-600.webp 600w, ../img/sera1-fronte-1000.webp 1000w, ../img/sera1-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 28vw, 44vw" width="1650" height="2550" alt="Copertina di Pensieri della sera, Volume primo: gennaio-giugno" loading=lazy decoding="async"></span>
-          <span class="carta-autore">Octavius Winslow</span>
-          <span class="carta-titolo">Pensieri della sera</span>
-          <span class="carta-sub">Volume primo: gennaio-giugno</span>
-          <span class="carta-piede"><span class="etichetta et-in-arrivo">In arrivo su Amazon</span><span class="carta-prezzo">da 4,99 €</span></span>
+          <span class="carta-cop"><img class="" src="../img/sera1-fronte-1000.webp" srcset="../img/sera1-fronte-600.webp 600w, ../img/sera1-fronte-1000.webp 1000w, ../img/sera1-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 14.5rem, (min-width: 40rem) 28vw, 44vw" width="1650" height="2550" alt="Copertina di Pensieri della sera, Volume primo: gennaio-giugno" loading=lazy decoding="async"></span>
+          <span class="carta-testo">
+            <span class="carta-autore">Octavius Winslow</span>
+            <span class="carta-titolo">Pensieri della sera</span>
+            <span class="carta-sub">Volume primo: <span class="unito">gennaio-giugno</span></span>
+            <span class="carta-piede"><span class="etichetta et-in-arrivo">In arrivo su Amazon</span><span class="carta-prezzo">da 4,99 €</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="carta">
+        <a href="../libri/assegni.html">
+          <span class="carta-cop"><img class="" src="../img/assegni-fronte-1000.webp" srcset="../img/assegni-fronte-600.webp 600w, ../img/assegni-fronte-1000.webp 1000w, ../img/assegni-fronte-1650.webp 1650w" sizes="(min-width: 64rem) 14.5rem, (min-width: 40rem) 28vw, 44vw" width="1650" height="2550" alt="Copertina di Il libretto degli assegni della fede, Una promessa per ogni giorno dell&#x27;anno" loading=lazy decoding="async"></span>
+          <span class="carta-testo">
+            <span class="carta-autore">C. H. Spurgeon</span>
+            <span class="carta-titolo">Il libretto degli assegni della fede</span>
+            <span class="carta-sub">Una promessa per ogni giorno dell&#x27;anno</span>
+            <span class="carta-piede"><span class="etichetta et-disponibile">Disponibile</span><span class="carta-prezzo">da 6,99 €</span></span>
+          </span>
         </a>
       </li>
     </ul>
+    <p class="tutti"><a href="../index.html#libri">Vedi tutti i libri</a></p>
   </section>
 </main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Pensieri del mattino. Edizione completa: gennaio-dicembre", "inLanguage": "it", "author": {"@type": "Person", "name": "Octavius Winslow"}, "translator": {"@type": "Person", "name": "Ettore Borghi"}, "numberOfPages": 661, "description": "Tutte le 366 meditazioni dei Pensieri del mattino raccolte in un solo volume, da gennaio a dicembre. La stessa traduzione integrale dei due volumi, in un italiano di oggi, con i versetti tratti dalla Riveduta di Giovanni Luzzi.", "offers": [{"@type": "Offer", "name": "Brossura", "price": "21.90", "priceCurrency": "EUR", "url": "https://www.amazon.it/dp/B0HW4HPLMJ"}, {"@type": "Offer", "name": "Kindle", "price": "7.99", "priceCurrency": "EUR", "url": "https://www.amazon.it/dp/B0HW4H355N"}]}</script>
