@@ -9,6 +9,32 @@
     "email": "",
     "analytics_token": "6f4a2e9ea9a04c5ea0afda7b59fe62e8"
   },
+  "gruppi": [
+    {
+      "id": "mattino",
+      "titolo": "Pensieri del mattino",
+      "autore_id": "winslow",
+      "volumi": true,
+      "compagno": "sera",
+      "momento": "Per la sera",
+      "testo": "Un versetto e una meditazione per ogni mattina dell'anno. In due volumi, uno per semestre, oppure tutto l'anno in un solo libro."
+    },
+    {
+      "id": "sera",
+      "titolo": "Pensieri della sera",
+      "autore_id": "winslow",
+      "volumi": true,
+      "compagno": "mattino",
+      "momento": "Per il mattino",
+      "testo": "Il compagno dei Pensieri del mattino: un versetto e una meditazione per chiudere la giornata. Il secondo volume andrà da luglio a dicembre."
+    },
+    {
+      "id": "spurgeon",
+      "titolo": "Charles H. Spurgeon",
+      "autore_id": "spurgeon",
+      "testo": "I libri del «principe dei predicatori», pastore battista a Londra nell'Ottocento."
+    }
+  ],
   "libri": [
     {
       "id": "assegni",
@@ -59,7 +85,8 @@
         ]
       },
       "uscita": "2026-12-04",
-      "autore_id": "spurgeon"
+      "autore_id": "spurgeon",
+      "serie": "spurgeon"
     },
     {
       "id": "vol1",
@@ -110,7 +137,7 @@
           "Lettore, se credi nel Signore Gesù, entrerai in questa nuova tappa del viaggio consegnandoti di nuovo al Signore. Farai della croce il punto da cui ripartire nella corsa verso il cielo. Comincia quest’anno tornando al «sangue dell’aspersione». In quel sangue c’è vita, e una nuova aspersione sulla tua coscienza infonderà nuova vita spirituale nella tua anima. Oh, cominciare l’anno con il cuore spezzato per il peccato, ai piedi della croce dell’Emmanuele, e guardare attraverso quella croce fino al cuore di un Padre che ama e perdona! Non essere in ansia per il futuro: a tutto quel futuro Dio ha già provveduto. «I miei giorni sono in tua mano.» «Gettando su lui ogni vostra sollecitudine, perch’Egli ha cura di voi.» «Getta sull’Eterno il tuo peso, ed egli ti sosterrà.» Sia un anno di maggiore progresso spirituale. «Di’ ai figliuoli d’Israele che si mettano in marcia.» Avanti sul sentiero del dovere, avanti sul sentiero della sofferenza, avanti sul sentiero della lotta, avanti sul sentiero della fatica, avanti sul sentiero che porta al riposo e alla gloria eterna! Presto quel riposo sarà raggiunto e quella gloria apparirà. Quest’anno potrebbe essere l’anno del giubileo per la tua anima, l’anno della tua liberazione. Oh, pensiero che scuote e rapisce lo spirito: quest’anno potrei essere in cielo!"
         ]
       },
-      "serie": "pensieri",
+      "serie": "mattino",
       "uscita": "2026-12-07",
       "autore_id": "winslow"
     },
@@ -162,7 +189,7 @@
           "E non dimentichiamo che è un’azione presente. Il testo non dice che tutte le cose coopereranno al bene, benché sia altrettanto certo. Dice che tutte le cose cooperano ora al bene. Non è un’opera passata né futura, ma presente. Operano sempre per il bene. L’azione può essere invisibile e silenziosa come il lievito che fermenta nella farina, e tuttavia non meno certa ed efficace. Il regno di Dio non viene nella nostra anima «in maniera da attirar gli sguardi», né vi cresce in tale maniera. E poco importa che il bene portato così sull’ala corvina della prova, nascosto così nella nube minacciosa di qualche provvidenza schiacciante, sia immediato o lontano: prima o poi compirà la benefica missione per cui il cielo lo ha mandato, e allora la prova spiegherà le sue ali scure e volerà via, e il dolore arrotolerà il suo drappo cupo e scomparirà. Le provvidenze dolorose e inspiegabili che forse in questo momento si addensano sempre più fitte intorno al tuo sentiero non sono che altrettanti problemi del governo di Dio, che Egli sta risolvendo e porterà a un esito certo, soddisfacente e felice."
         ]
       },
-      "serie": "pensieri",
+      "serie": "mattino",
       "uscita": "2026-12-07",
       "autore_id": "winslow"
     },
@@ -210,7 +237,7 @@
           "L’amore di Cristo: ecco il nostro tema prezioso! Potremo mai stancarcene? Potremo conoscerne pienamente la grandezza? Potremo contenerne pienamente l’abbondanza? Mai. Le sue profondità non si possono scandagliare, le sue dimensioni non si possono misurare. «Sorpassa ogni conoscenza.» Tutto ciò che Gesù ha fatto per la Sua Chiesa non è stato che il dispiegarsi e l’espressione del Suo amore. Mentre mi dirigo a Betlemme, vedo l’amore incarnato. Seguendo i Suoi passi mentre andava «attorno facendo del bene», vedo l’amore all’opera. Nella casa di Betania vedo l’amore che partecipa al dolore. Accanto alla tomba di Lazzaro vedo l’amore che piange. Mentre entra nei recinti tenebrosi del Getsemani, vedo l’amore che soffre nell’anima. Mentre prosegue verso il Calvario, vedo l’amore che patisce, che sanguina, che spira. Tutta la scena della Sua vita non è che il dispiegarsi del mistero profondo, tremendo e prezioso dell’amore che redime."
         ]
       },
-      "serie": "pensieri",
+      "serie": "mattino",
       "autore_id": "winslow",
       "uscita": "2026-12-14"
     },
@@ -263,7 +290,8 @@
           "Oggi, nel giorno in cui nasce l’anno, rinnoviamo ciascuno la nostra consacrazione a Dio, personale e solenne. Chiediamo perdono per il passato e, per il futuro, la grazia che ci soccorra in ogni momento del bisogno. Il sangue espiatorio di Gesù! Com’è solenne e prezioso in questo momento! Lavati di nuovo in esso, ci daremo a Dio più pienamente, sottomessi e senza riserve, come morti fatti viventi. Andremo alla fonte aperta, ci laveremo e saremo puri. A Cristo piace che veniamo così come siamo. Possiamo avvicinarci a Lui tutti coperti di vergogna per il passato: dai Suoi occhi non partirà uno sguardo di rimprovero, dalle Sue labbra non uscirà una parola di biasimo. Abbiamo abusato delle Sue misericordie e le abbiamo ricambiate male, ma neppure questo ci chiuderà la bocca quando chiederemo benedizioni per il futuro. «Allarga la tua bocca, ed io l’empirò» è ancora la promessa divina; e Colui che l’ha data ne ha aggiunta un’altra, se possibile ancora più ampia e più ricca: «Invocami, e io ti risponderò, e t’annunzierò cose grandi e impenetrabili, che tu non conosci»."
         ]
       },
-      "autore_id": "winslow"
+      "autore_id": "winslow",
+      "serie": "sera"
     }
   ]
 }
