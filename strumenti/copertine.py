@@ -5,8 +5,8 @@ Uso:  python3 strumenti/copertine.py <id> <copertina_brossura.pdf> <dorso_in_pol
 Esempio: python3 strumenti/copertine.py vol2 "Pensieri del mattino Vol2 - brossura KDP.pdf" 0.9725
 
 Formato 5,5 x 8,5 pollici con 0,125" di smarginatura. Rende il PDF a 300 dpi e crea in public/img/:
-  <id>-fronte-600.webp, -1000.webp, -1650.webp   copertina
-  <id>-retro-1000.webp, -1650.webp              quarta di copertina
+  <id>-fronte-160.webp, -600.webp, -1000.webp, -1650.webp   copertina
+  <id>-retro-160.webp, -1000.webp, -1650.webp   quarta di copertina (160: miniature)
   <id>-social.jpg                               anteprima 1200x630 per Facebook/WhatsApp
 """
 import os, shutil, subprocess, sys, tempfile
@@ -53,9 +53,9 @@ def salva(img, nome, larg):
     h = round(img.height * larg / img.width)
     img.resize((larg, h), Image.LANCZOS).save(f'{out}/{ident}-{nome}-{larg}.webp', quality=90, method=6)
 
-for l in (600, 1000, 1650):
+for l in (160, 600, 1000, 1650):
     salva(fronte, 'fronte', l)
-for l in (1000, 1650):
+for l in (160, 1000, 1650):
     salva(retro, 'retro', l)
 
 # anteprima social: copertina su sfondo sfocato della copertina stessa
