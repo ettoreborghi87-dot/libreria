@@ -3,7 +3,7 @@
     "titolo": "Forti in Cristo · Libri",
     "sottotitolo": "Libri per la vita cristiana",
     "indirizzo": "https://libreria.ettoreborghi87-51d.workers.dev",
-    "aggiornato": "2026-12-25",
+    "aggiornato": "2026-12-27",
     "facebook": "https://www.facebook.com/share/1CMmz3KfCV/",
     "tiktok": "https://www.tiktok.com/@forti.in.cristo",
     "email": "",
@@ -26,7 +26,7 @@
       "volumi": true,
       "compagno": "mattino",
       "momento": "Per il mattino",
-      "testo": "Il compagno dei Pensieri del mattino: un versetto e una meditazione per chiudere la giornata. Il secondo volume andrà da luglio a dicembre."
+      "testo": "Il compagno dei Pensieri del mattino: un versetto e una meditazione per chiudere la giornata. In due volumi, uno per semestre."
     },
     {
       "id": "spurgeon",
@@ -243,7 +243,8 @@
     },
     {
       "id": "sera1",
-      "stato": "in-arrivo",
+      "stato": "disponibile",
+      "uscita": "2026-12-25",
       "titolo": "Pensieri della sera",
       "sottotitolo": "Camminare ogni giorno con Dio · Volume primo: gennaio-giugno",
       "autore": "Octavius Winslow",
@@ -267,6 +268,58 @@
         {
           "tipo": "Brossura",
           "prezzo": "14,90",
+          "asin": "B0HXR35D7Q"
+        },
+        {
+          "tipo": "Copertina rigida",
+          "prezzo": "21,90",
+          "asin": "B0HXQY2XYR"
+        },
+        {
+          "tipo": "Kindle",
+          "prezzo": "4,99",
+          "asin": "B0HXR5RH4K"
+        }
+      ],
+      "anteprima": {
+        "giorno": "1 gennaio",
+        "titolo": "",
+        "versetto": "La tua forza durerà quanto i tuoi giorni.",
+        "riferimento": "Deuteronomio 33:25 (Diodati)",
+        "testo": [
+          "Cristiano, considera questo tempo nuovo che comincia e apri una pagina nuova della tua storia, ancora da scrivere, con la convinzione piena e incrollabile che Dio è fedele. Nelle vicende, nelle circostanze e negli eventi di un futuro che non conosci, in tutte le fasi, varie e mutevoli, che potrai attraversare, ti sarà data la grazia di avere a che fare con Colui del quale è detto: «È impossibile che Dio abbia mentito». Oh, accogli nel cuore questa verità preziosa: spanderà una calda luce di sole su tutto il paesaggio della tua vita, ancora avvolto nell’ombra. «Egli rimane fedele, perché non può rinnegare se stesso.» Siamo ancora sulla soglia solenne di quest’anno nuovo, carico di eventi. Quale verità più adatta, o più dolce, della fedeltà divina di Colui «presso il quale non c’è variazione né ombra prodotta da rivolgimento» potrebbe dare riposo ai nostri cuori trepidanti? Un nuovo tratto di tempo sale lentamente dalle profondità di un futuro ignoto e misterioso. Ci tiriamo indietro davanti ai suoi doveri severi e solenni, ai dolori che porta in seno, ai suoi decreti profondi e impenetrabili? E perché? Proprio lì, al suo ingresso, risorse infinite ci svelano i loro tesori. Davanti ai nostri immensi demeriti stanno i meriti espiatori di Cristo. Davanti ai nostri bisogni profondi sta la grazia sconfinata di Cristo. Davanti alla nostra solitudine, triste e cupa, sta la presenza promessa di Cristo. Gesù, così traboccante di grazia, così tenero nell’amore, così delicato nella compassione, così illimitato nella potenza, così inesauribile nelle risorse, così immutabile nella Sua natura, sta davanti a noi e dice a ogni cuore tremante: «Non temere!» Cominciamo una nuova marcia sotto la Sua scorta. Ci prepariamo a una nuova battaglia con la Sua armatura. Riprendiamo il pellegrinaggio con una nuova provvista del pane degli angeli, nutrimento per il presente e pegno per il futuro. Per quel futuro non angosciarti: è inutile, ed è mancanza di fede. È tutto nelle mani di Dio. Egli vuole che tu viva di Lui giorno per giorno, come un bambino piccolo: semplice nella fede, saldo nella fiducia, stretto a Lui nell’amore. Ogni mattina chiedi, sempre nel nome prezioso di Gesù: «Padre mio, dammi oggi il mio pane cotidiano». Allora la promessa si adempirà, e il suo adempimento sarà la risposta immediata alla tua preghiera: «La tua forza durerà quanto i tuoi giorni» (Diodati).",
+          "Oggi, nel giorno in cui nasce l’anno, rinnoviamo ciascuno la nostra consacrazione a Dio, personale e solenne. Chiediamo perdono per il passato e, per il futuro, la grazia che ci soccorra in ogni momento del bisogno. Il sangue espiatorio di Gesù! Com’è solenne e prezioso in questo momento! Lavati di nuovo in esso, ci daremo a Dio più pienamente, sottomessi e senza riserve, come morti fatti viventi. Andremo alla fonte aperta, ci laveremo e saremo puri. A Cristo piace che veniamo così come siamo. Possiamo avvicinarci a Lui tutti coperti di vergogna per il passato: dai Suoi occhi non partirà uno sguardo di rimprovero, dalle Sue labbra non uscirà una parola di biasimo. Abbiamo abusato delle Sue misericordie e le abbiamo ricambiate male, ma neppure questo ci chiuderà la bocca quando chiederemo benedizioni per il futuro. «Allarga la tua bocca, ed io l’empirò» è ancora la promessa divina; e Colui che l’ha data ne ha aggiunta un’altra, se possibile ancora più ampia e più ricca: «Invocami, e io ti risponderò, e t’annunzierò cose grandi e impenetrabili, che tu non conosci»."
+        ]
+      },
+      "autore_id": "winslow",
+      "serie": "sera"
+    },
+    {
+      "id": "sera2",
+      "stato": "in-arrivo",
+      "titolo": "Pensieri della sera",
+      "sottotitolo": "Camminare ogni giorno con Dio · Volume secondo: luglio-dicembre",
+      "autore": "Octavius Winslow",
+      "anni_autore": "1808-1878",
+      "originale": "Evening Thoughts; or, Daily Walking with God, 1858",
+      "frase": "Signore, se non aprirò più gli occhi sul sole che sorge, li aprirò su quel Sole risorto che non tramonta mai.",
+      "descrizione": [
+        "Quando la giornata finisce, restano i pensieri: la stanchezza, le preoccupazioni per domani, le cose andate male. Ogni sera Winslow parte da un versetto della Scrittura e porta lo sguardo del lettore su Cristo: sulla Sua grazia, sulla Sua fedeltà, sulla consolazione che dà nella prova. Sono pagine per chi crede e vuole finire la giornata in compagnia della Bibbia, da solo o in famiglia.",
+        "È il compagno dei Pensieri del mattino. Questo secondo volume va da luglio a dicembre, con 184 meditazioni; il primo va da gennaio a giugno. La traduzione è integrale, senza tagli né aggiunte; i versetti sono tratti dalla Riveduta di Giovanni Luzzi."
+      ],
+      "dettagli": [
+        "184 meditazioni, da luglio a dicembre",
+        "408 pagine, 14 × 21,6 cm",
+        "Con una nota del traduttore su Winslow e sulla sua opera",
+        "Traduzione integrale di Ettore Borghi"
+      ],
+      "pagine": 408,
+      "dorso_pollici": 1.02,
+      "colore": "#4a1f3a",
+      "formati": [
+        {
+          "tipo": "Brossura",
+          "prezzo": "14,90",
           "asin": ""
         },
         {
@@ -281,13 +334,14 @@
         }
       ],
       "anteprima": {
-        "giorno": "1 gennaio",
+        "giorno": "1 luglio",
         "titolo": "",
-        "versetto": "La tua forza durerà quanto i tuoi giorni.",
-        "riferimento": "Deuteronomio 33:25 (Diodati)",
+        "versetto": "Dimorate in me, e io dimorerò in voi. Come il tralcio non può da sé dar frutto se non rimane nella vite, così neppur voi, se non dimorate in me.",
+        "riferimento": "Giovanni 15:4",
         "testo": [
-          "Cristiano, considera questo tempo nuovo che comincia e apri una pagina nuova della tua storia, ancora da scrivere, con la convinzione piena e incrollabile che Dio è fedele. Nelle vicende, nelle circostanze e negli eventi di un futuro che non conosci, in tutte le fasi, varie e mutevoli, che potrai attraversare, ti sarà data la grazia di avere a che fare con Colui del quale è detto: «È impossibile che Dio abbia mentito». Oh, accogli nel cuore questa verità preziosa: spanderà una calda luce di sole su tutto il paesaggio della tua vita, ancora avvolto nell’ombra. «Egli rimane fedele, perché non può rinnegare se stesso.» Siamo ancora sulla soglia solenne di quest’anno nuovo, carico di eventi. Quale verità più adatta, o più dolce, della fedeltà divina di Colui «presso il quale non c’è variazione né ombra prodotta da rivolgimento» potrebbe dare riposo ai nostri cuori trepidanti? Un nuovo tratto di tempo sale lentamente dalle profondità di un futuro ignoto e misterioso. Ci tiriamo indietro davanti ai suoi doveri severi e solenni, ai dolori che porta in seno, ai suoi decreti profondi e impenetrabili? E perché? Proprio lì, al suo ingresso, risorse infinite ci svelano i loro tesori. Davanti ai nostri immensi demeriti stanno i meriti espiatori di Cristo. Davanti ai nostri bisogni profondi sta la grazia sconfinata di Cristo. Davanti alla nostra solitudine, triste e cupa, sta la presenza promessa di Cristo. Gesù, così traboccante di grazia, così tenero nell’amore, così delicato nella compassione, così illimitato nella potenza, così inesauribile nelle risorse, così immutabile nella Sua natura, sta davanti a noi e dice a ogni cuore tremante: «Non temere!» Cominciamo una nuova marcia sotto la Sua scorta. Ci prepariamo a una nuova battaglia con la Sua armatura. Riprendiamo il pellegrinaggio con una nuova provvista del pane degli angeli, nutrimento per il presente e pegno per il futuro. Per quel futuro non angosciarti: è inutile, ed è mancanza di fede. È tutto nelle mani di Dio. Egli vuole che tu viva di Lui giorno per giorno, come un bambino piccolo: semplice nella fede, saldo nella fiducia, stretto a Lui nell’amore. Ogni mattina chiedi, sempre nel nome prezioso di Gesù: «Padre mio, dammi oggi il mio pane cotidiano». Allora la promessa si adempirà, e il suo adempimento sarà la risposta immediata alla tua preghiera: «La tua forza durerà quanto i tuoi giorni» (Diodati).",
-          "Oggi, nel giorno in cui nasce l’anno, rinnoviamo ciascuno la nostra consacrazione a Dio, personale e solenne. Chiediamo perdono per il passato e, per il futuro, la grazia che ci soccorra in ogni momento del bisogno. Il sangue espiatorio di Gesù! Com’è solenne e prezioso in questo momento! Lavati di nuovo in esso, ci daremo a Dio più pienamente, sottomessi e senza riserve, come morti fatti viventi. Andremo alla fonte aperta, ci laveremo e saremo puri. A Cristo piace che veniamo così come siamo. Possiamo avvicinarci a Lui tutti coperti di vergogna per il passato: dai Suoi occhi non partirà uno sguardo di rimprovero, dalle Sue labbra non uscirà una parola di biasimo. Abbiamo abusato delle Sue misericordie e le abbiamo ricambiate male, ma neppure questo ci chiuderà la bocca quando chiederemo benedizioni per il futuro. «Allarga la tua bocca, ed io l’empirò» è ancora la promessa divina; e Colui che l’ha data ne ha aggiunta un’altra, se possibile ancora più ampia e più ricca: «Invocami, e io ti risponderò, e t’annunzierò cose grandi e impenetrabili, che tu non conosci»."
+          "Il credente è unito a Gesù, e di qui viene la sua fecondità: è una verità gloriosa, sulla quale lo Spirito Santo, nella Sua Parola, insiste con forza. Descrive quest’unione come l’essere in Cristo: «Ogni tralcio che in me…»; «Se dunque uno è in Cristo, egli è una nuova creatura»; «Così noi, che siamo molti, siamo un solo corpo in Cristo»; «Quelli che dormono in Cristo». Ma in che senso dobbiamo intendere questo essere «in Cristo»? Essere in Cristo in modo vero, spirituale e vitale significa essere compresi nel patto eterno di grazia, stretto con Cristo come Garante e Mediatore del Suo popolo. Significa essere fra coloro che sono chiamati lo «speciale possesso» del Signore («Poiché l’Eterno ha scelto per sé Giacobbe, ha scelto Israele per suo speciale possesso») e che lo Spirito Santo dichiara eletti in Cristo: «Benedetto sia l’Iddio e Padre del nostro Signor Gesù Cristo, il quale ci ha benedetti d’ogni benedizione spirituale ne’ luoghi celesti in Cristo, siccome in lui ci ha eletti, prima della fondazione del mondo, affinché fossimo santi ed irreprensibili dinanzi a lui nell’amore». Essere veramente in Cristo è stare davanti a Dio accolti nella Sua giustizia, giustificati da Lui gratuitamente da ogni cosa. È essere condotti a conoscere la nostra abiezione, la nostra insufficienza e la nostra colpa, a mettere da parte ogni fiducia in noi stessi, cioè ogni opera di merito umano, e a venire come venne il ladrone sulla croce: senza confidare in nulla di nostro, da poveri peccatori impotenti, rovinati e condannati, che sperano di essere perdonati e accolti soltanto per la libera misericordia di Dio in Cristo Gesù. Essere in Cristo è avere in sé un principio di fede vivo, santo, operante; è essere portati nello stato beato che l’apostolo descrive come suo: «Io son crocifisso con Cristo; e vivo, non più io, ma Cristo vive in me; e ciò che ora vivo nella carne, vivo nella fede del Figliuol di Dio, che mi ha amato, e ha dato sè stesso per me» (Diodati). Essere in Cristo è essere una cosa sola con Lui; è essere membro del Suo corpo mistico, di cui Egli è il Capo spirituale: e il Capo e le membra sono una cosa sola. È avere Cristo che abita nel cuore: «Cristo in voi, speranza della gloria». Sì, è abitare nel cuore di Cristo; è riposare là, nel padiglione stesso del Suo amore, dimorarvi ogni momento, esservi riparati da ogni male e consolati in ogni dolore. Oh, stato beato dell’essere in Cristo! Chi non vorrebbe farne esperienza? Chi non vorrebbe goderne? «Non v’è dunque ora alcuna condanna per quelli che sono in Cristo Gesù», che camminano non secondo la carne, ma secondo lo Spirito.",
+          "Questi sono i tralci viventi, uniti alla vera vite, che portano frutto. Il loro frutto viene dall’unione con la vite vivente: «Da me verrà il tuo frutto». «Come il tralcio non può da sé dar frutto se non rimane nella vite, così neppur voi, se non dimorate in me.» Oh, che frutto prezioso porta un tralcio vivente come questo! Il cuore spezzato, lo spirito contrito, il pianto per il peccato, un basso concetto di sé, che umilia e abbassa; la fede che si affida a un Salvatore pieno, potente e pronto a salvare; l’uscire da se stessi per riposare nella Sua opera, che espia ogni colpa, e nella Sua giustizia, che appaga ogni esigenza. Segue un progresso costante in ogni santità e pietà. I frutti della fede, che si hanno per mezzo di Gesù Cristo, abbondano nella vita e provano che il meraviglioso cambiamento è reale. Si cammina con Dio in intimità, si sottomette in ogni cosa la volontà alla Sua, si conforma la vita all’esempio di Gesù. Si sente la «potenza della sua risurrezione», si conosce la «comunione delle sue sofferenze», e l’essere reso «conforme a lui nella sua morte» segna tutto l’uomo.",
+          "Questi sono alcuni dei frutti di un’anima veramente rigenerata. Lo Spirito Santo attesta che «il frutto dello Spirito è in ogni bontà, e giustizia, e verità» (Diodati); e, scendendo nei particolari, che consiste in «amore, allegrezza, pace, longanimità, benignità, bontà, fedeltà, dolcezza, temperanza»."
         ]
       },
       "autore_id": "winslow",
