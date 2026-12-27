@@ -296,7 +296,8 @@
     },
     {
       "id": "sera2",
-      "stato": "in-arrivo",
+      "stato": "disponibile",
+      "uscita": "2026-12-26",
       "titolo": "Pensieri della sera",
       "sottotitolo": "Camminare ogni giorno con Dio · Volume secondo: luglio-dicembre",
       "autore": "Octavius Winslow",
@@ -320,7 +321,7 @@
         {
           "tipo": "Brossura",
           "prezzo": "14,90",
-          "asin": ""
+          "asin": "B0HXXL8XM2"
         },
         {
           "tipo": "Copertina rigida",
