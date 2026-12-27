@@ -14,8 +14,8 @@ Rispondi sempre in italiano.
 - Accesso nascosto: 5 tocchi su «© … Forti in Cristo» a piè di pagina aprono `/admin` (in `public/sito.js`).
 
 ## Quando Ettore chiede «aggiorna il sito»
-1. Leggi lo stato dei libri nel progetto Claude «Libri Kdp 1» (doc `claude/stato-libri-kdp.md`): titoli, prezzi al cliente, ASIN, cosa è pubblicato.
-2. Copertine nuove: sono nella cartella LIBRI sul suo computer (F:\KinkamiQuesto\LIBRI\<progetto>\...; la lettera dell'unità può cambiare). Prendi il PDF della **brossura** e lancia `strumenti/copertine.py`. Il dorso in pollici è nel doc di stato (oppure: pagine × 0,0025 per carta crema).
+1. Leggi lo stato dei libri sul Mac: `il-tuo-os-ettore/context/kdp.md` (libri pubblicati, prezzi al cliente, ASIN) e lo `STATO.md` di ogni libro. Gli ASIN e i prezzi senza IVA si leggono anche dallo Scaffale KDP (kdp.amazon.com/it_IT/bookshelf) con Claude in Chrome.
+2. Copertine nuove: sono nella cartella LIBRI sull'hard disk esterno (sul Mac `/Volumes/Untitled/KinkamiQuesto/LIBRI/<progetto>/copertine/stampa/`). Prendi il PDF della **brossura** e lancia `strumenti/copertine.py`. Il dorso in pollici è nel doc di stato (oppure: pagine × 0,0025 per carta crema).
 3. Aggiorna `libri.json`:
    - `stato`: `disponibile` (con ASIN: compaiono i pulsanti «Acquista su Amazon»), `in-arrivo` (in revisione KDP: prezzi visibili, niente link), `prossimamente` (niente prezzi).
    - `formati`: prezzo **al cliente** con la virgola (es. "14,90") e ASIN di ogni formato.
@@ -27,7 +27,9 @@ Rispondi sempre in italiano.
    - Nuovo libro: copia un blocco esistente, nuovo `id` (= nome delle immagini e della pagina), `dorso_pollici` (serve per ritagliare la copertina).
 4. Prezzi: se possibile verificali su Amazon.it (il browser integrato di Claude blocca Amazon: chiedi a Ettore o usa Claude in Chrome). Altrimenti usa quelli impostati su KDP (doc di stato).
 5. `python3 strumenti/genera.py`, poi controlla la pagina (screenshot desktop e mobile) e fai commit + push su `main`.
-6. Dopo il push Cloudflare pubblica in circa un minuto.
+   Sul Mac non ci sono credenziali git: Ettore accede a GitHub nel browser dell'app e i file si caricano da `github.com/ettoreborghi87-dot/libreria/upload/main/<cartella>`, un file alla volta con 4 secondi di attesa, controllando l'elenco prima di «Commit changes».
+6. Dopo il push Cloudflare pubblica in uno-tre minuti. **Ogni commit fa partire una pubblicazione: se si fanno più commit di fila, aspettare che la pubblicazione del precedente sia finita (2-3 minuti) prima del successivo.** Il 27/12/2026 sei commit a pochi secondi l'uno dall'altro hanno lasciato online la penultima versione (home vecchia, pagine nuove), anche se tutte le pubblicazioni risultavano riuscite.
+7. Alla fine confronta i file online con quelli del Mac (con `curl`, aggiungendo `?n=<numero a caso>` per evitare copie in memoria), **home compresa**. Le pagine dei libri rispondono 307 senza `.html`: normale.
 
 ## Stile (non cambiare senza chiedere)
 Marchio (7/12): «Forti in Cristo» (il ministero di Ettore su Facebook/TikTok) come nome del sito; il nome di Ettore resta in «Chi sono», nelle traduzioni e a piè di pagina. Posizionamento: non solo traduzioni. Titolo «Libri per la vita cristiana»: devozionali, classici della fede e libri per meditare la Bibbia, scritti o tradotti da Ettore (in futuro anche opere sue, es. commentari ai Salmi).
