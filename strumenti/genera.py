@@ -36,7 +36,10 @@ def amazon(asin):
 
 
 def prezzo_min(l):
-    p = [float(f['prezzo'].replace(',', '.')) for f in l['formati'] if f['prezzo']]
+    fs = [f for f in l['formati'] if f['prezzo']]
+    if l['stato'] == 'disponibile' and any(f['asin'] for f in fs):   # solo i formati già in vendita
+        fs = [f for f in fs if f['asin']]
+    p = [float(f['prezzo'].replace(',', '.')) for f in fs]
     return f"da {min(p):.2f} €".replace('.', ',') if p else ''
 
 
@@ -364,7 +367,7 @@ for l in libri:
         if l['stato'] == 'disponibile' and f['asin']:
             az = (f'<a class="bottone" href="{amazon(f["asin"])}" target="_blank" rel="noopener" '
                   f'aria-label="Acquista su Amazon: {e(t)}, {e(f["tipo"])}">Acquista su Amazon</a>')
-        elif l['stato'] == 'in-arrivo':
+        elif l['stato'] in ('in-arrivo', 'disponibile'):   # disponibile senza ASIN: quel formato non è ancora uscito
             az = '<span class="nota">In arrivo</span>'
         else:
             az = '<span class="nota">Prossimamente</span>'
