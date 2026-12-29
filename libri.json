@@ -3,7 +3,7 @@
     "titolo": "Forti in Cristo · Libri",
     "sottotitolo": "Libri per la vita cristiana",
     "indirizzo": "https://libreria.ettoreborghi87-51d.workers.dev",
-    "aggiornato": "2026-12-27",
+    "aggiornato": "2026-12-29",
     "facebook": "https://www.facebook.com/share/1CMmz3KfCV/",
     "tiktok": "https://www.tiktok.com/@forti.in.cristo",
     "email": "",
@@ -26,7 +26,7 @@
       "volumi": true,
       "compagno": "mattino",
       "momento": "Per il mattino",
-      "testo": "Il compagno dei Pensieri del mattino: un versetto e una meditazione per chiudere la giornata. In due volumi, uno per semestre."
+      "testo": "Il compagno dei Pensieri del mattino: un versetto e una meditazione per chiudere la giornata. In due volumi, uno per semestre, oppure tutto l'anno in un solo libro."
     },
     {
       "id": "spurgeon",
@@ -326,12 +326,12 @@
         {
           "tipo": "Copertina rigida",
           "prezzo": "21,90",
-          "asin": ""
+          "asin": "B0HY3GRXCH"
         },
         {
           "tipo": "Kindle",
           "prezzo": "4,99",
-          "asin": ""
+          "asin": "B0HY3GRHDR"
         }
       ],
       "anteprima": {
@@ -343,6 +343,54 @@
           "Il credente è unito a Gesù, e di qui viene la sua fecondità: è una verità gloriosa, sulla quale lo Spirito Santo, nella Sua Parola, insiste con forza. Descrive quest’unione come l’essere in Cristo: «Ogni tralcio che in me…»; «Se dunque uno è in Cristo, egli è una nuova creatura»; «Così noi, che siamo molti, siamo un solo corpo in Cristo»; «Quelli che dormono in Cristo». Ma in che senso dobbiamo intendere questo essere «in Cristo»? Essere in Cristo in modo vero, spirituale e vitale significa essere compresi nel patto eterno di grazia, stretto con Cristo come Garante e Mediatore del Suo popolo. Significa essere fra coloro che sono chiamati lo «speciale possesso» del Signore («Poiché l’Eterno ha scelto per sé Giacobbe, ha scelto Israele per suo speciale possesso») e che lo Spirito Santo dichiara eletti in Cristo: «Benedetto sia l’Iddio e Padre del nostro Signor Gesù Cristo, il quale ci ha benedetti d’ogni benedizione spirituale ne’ luoghi celesti in Cristo, siccome in lui ci ha eletti, prima della fondazione del mondo, affinché fossimo santi ed irreprensibili dinanzi a lui nell’amore». Essere veramente in Cristo è stare davanti a Dio accolti nella Sua giustizia, giustificati da Lui gratuitamente da ogni cosa. È essere condotti a conoscere la nostra abiezione, la nostra insufficienza e la nostra colpa, a mettere da parte ogni fiducia in noi stessi, cioè ogni opera di merito umano, e a venire come venne il ladrone sulla croce: senza confidare in nulla di nostro, da poveri peccatori impotenti, rovinati e condannati, che sperano di essere perdonati e accolti soltanto per la libera misericordia di Dio in Cristo Gesù. Essere in Cristo è avere in sé un principio di fede vivo, santo, operante; è essere portati nello stato beato che l’apostolo descrive come suo: «Io son crocifisso con Cristo; e vivo, non più io, ma Cristo vive in me; e ciò che ora vivo nella carne, vivo nella fede del Figliuol di Dio, che mi ha amato, e ha dato sè stesso per me» (Diodati). Essere in Cristo è essere una cosa sola con Lui; è essere membro del Suo corpo mistico, di cui Egli è il Capo spirituale: e il Capo e le membra sono una cosa sola. È avere Cristo che abita nel cuore: «Cristo in voi, speranza della gloria». Sì, è abitare nel cuore di Cristo; è riposare là, nel padiglione stesso del Suo amore, dimorarvi ogni momento, esservi riparati da ogni male e consolati in ogni dolore. Oh, stato beato dell’essere in Cristo! Chi non vorrebbe farne esperienza? Chi non vorrebbe goderne? «Non v’è dunque ora alcuna condanna per quelli che sono in Cristo Gesù», che camminano non secondo la carne, ma secondo lo Spirito.",
           "Questi sono i tralci viventi, uniti alla vera vite, che portano frutto. Il loro frutto viene dall’unione con la vite vivente: «Da me verrà il tuo frutto». «Come il tralcio non può da sé dar frutto se non rimane nella vite, così neppur voi, se non dimorate in me.» Oh, che frutto prezioso porta un tralcio vivente come questo! Il cuore spezzato, lo spirito contrito, il pianto per il peccato, un basso concetto di sé, che umilia e abbassa; la fede che si affida a un Salvatore pieno, potente e pronto a salvare; l’uscire da se stessi per riposare nella Sua opera, che espia ogni colpa, e nella Sua giustizia, che appaga ogni esigenza. Segue un progresso costante in ogni santità e pietà. I frutti della fede, che si hanno per mezzo di Gesù Cristo, abbondano nella vita e provano che il meraviglioso cambiamento è reale. Si cammina con Dio in intimità, si sottomette in ogni cosa la volontà alla Sua, si conforma la vita all’esempio di Gesù. Si sente la «potenza della sua risurrezione», si conosce la «comunione delle sue sofferenze», e l’essere reso «conforme a lui nella sua morte» segna tutto l’uomo.",
           "Questi sono alcuni dei frutti di un’anima veramente rigenerata. Lo Spirito Santo attesta che «il frutto dello Spirito è in ogni bontà, e giustizia, e verità» (Diodati); e, scendendo nei particolari, che consiste in «amore, allegrezza, pace, longanimità, benignità, bontà, fedeltà, dolcezza, temperanza»."
+        ]
+      },
+      "autore_id": "winslow",
+      "serie": "sera"
+    },
+    {
+      "id": "seracompleta",
+      "stato": "disponibile",
+      "uscita": "2026-12-28",
+      "titolo": "Pensieri della sera",
+      "sottotitolo": "Camminare ogni giorno con Dio · Edizione completa: gennaio-dicembre",
+      "autore": "Octavius Winslow",
+      "anni_autore": "1808-1878",
+      "originale": "Evening Thoughts; or, Daily Walking with God, 1858",
+      "frase": "Signore, se non aprirò più gli occhi sul sole che sorge, li aprirò su quel Sole risorto che non tramonta mai.",
+      "descrizione": [
+        "Quando la giornata finisce, restano i pensieri: la stanchezza, le preoccupazioni per domani, le cose andate male. Ogni sera Winslow parte da un versetto della Scrittura e porta lo sguardo del lettore su Cristo: sulla Sua grazia, sulla Sua fedeltà, sulla consolazione che dà nella prova. Sono pagine per chi crede e vuole finire la giornata in compagnia della Bibbia, da solo o in famiglia.",
+        "È il compagno dei Pensieri del mattino. Questa edizione completa raccoglie in un solo libro i due volumi: tutte le 366 meditazioni, da gennaio a dicembre. La traduzione è integrale, senza tagli né aggiunte; i versetti sono tratti dalla Riveduta di Giovanni Luzzi."
+      ],
+      "dettagli": [
+        "366 meditazioni, tutto l'anno",
+        "772 pagine, 14 × 21,6 cm",
+        "In brossura e Kindle",
+        "Traduzione integrale di Ettore Borghi"
+      ],
+      "pagine": 772,
+      "dorso_pollici": 1.93,
+      "colore": "#1e2246",
+      "formati": [
+        {
+          "tipo": "Brossura",
+          "prezzo": "23,90",
+          "asin": "B0HY4D48JR"
+        },
+        {
+          "tipo": "Kindle",
+          "prezzo": "7,99",
+          "asin": ""
+        }
+      ],
+      "anteprima": {
+        "giorno": "25 dicembre",
+        "titolo": "",
+        "versetto": "Iddio è stato manifestato in carne",
+        "riferimento": "1 Timoteo 3:16 (Diodati)",
+        "testo": [
+          "Che mistero prezioso ci appare l’incarnazione del nostro Signore, se la consideriamo come il mezzo per cui giungono alla Chiesa di Dio le benedizioni più preziose! L’unione del divino e dell’umano nell’Emmanuele è il ricongiungersi di Dio con l’uomo caduto, per mezzo del secondo Adamo. Il primo Adamo ci separò dalla natura divina; il secondo Adamo ci riunisce a essa. L’incarnazione è il grande anello che congiunge questi due estremi dell’essere. È il luogo verdeggiante, l’oasi nel deserto di un universo in rovina, dove Dio e il peccatore possono incontrarsi. Qui si fondono, in un’unione meravigliosa, le nubi cupe della miseria umana e i raggi luminosi della gloria divina: Dio e l’uomo uniti! E tu, o teista, vorrai togliermi questa verità perché è un mistero? E vorrai respingerla tu stesso, perché la ragione non può afferrarla? Allora io potrei togliere a te il tuo Dio, che adori senza conoscerlo, perché è incomprensibile: non c’è uno solo dei Suoi attributi che tu possa capire o spiegare. No! È una verità troppo preziosa per rinunciarvi così facilmente. Dio nella mia natura: mio Dio, mio Fratello, mio Amico, mio Consigliere, mia Guida, mio Redentore, mio Modello, mio tutto! Dio nella mia natura: mia sapienza, mia giustizia, mia santificazione, mia redenzione!",
+          "Senza questa via che scende dal cielo, di cui la scala del patriarca era il simbolo e la figura, come potrebbe un Dio santo venire verso di me, o come potrei io avvicinarmi a Lui? Ma Egli prende la mia natura per scendere fino a me, e mi dà la Sua natura perché io salga fino a Lui. Si china, perché io non potevo innalzarmi! Oh, mistero di grazia, di sapienza e d’amore! Ne dubiterò? Vado alla mangiatoia di Betlemme, e contemplo il Salvatore bambino. La mia fede vacilla, ed esclamo: «È questo il Figlio di Dio?» Mi allontano, e seguo i passi di quel bambino lungo il cammino che Gli sta davanti. Osservo la sapienza che mostrò, e guardo i prodigi che operò. Osservo le rivelazioni che fece, le dottrine che espose, i precetti che insegnò, la grandezza d’animo che manifestò. Lo seguo al Getsemani, nella sala del giudizio, e poi al Calvario, e assisto all’ultima scena di meraviglia. Torno a Betlemme e, con le prove che la mia fede esitante ha così raccolto, esclamo, insieme al centurione pieno di timore e di fede: «Veramente, questo è il Figlio di Dio!» Tutto il mistero della Sua umile incarnazione svanisce, e la mia anima in adorazione stringe fra le braccia il Dio incarnato. Non ci stupisce che il coro celeste, sospeso sul luogo dove si compì questo grande mistero della pietà, abbia fatto risuonare nella quiete della notte, sulle pianure di Betlemme, una musica mai udita prima. Gli angeli lasciarono i regni della gloria per scortare il Signore della gloria nella Sua venuta sulla nostra terra. Con quanta gioia Gli si radunarono intorno, affollando il Suo mirabile cammino, con il cuore benevolo che si dilatava, partecipe del grande scopo della Sua missione! E questo fu il messaggio dell’angelo ai pastori stupiti: «Non temete, perché ecco, vi reco il buon annunzio di una grande allegrezza che tutto il popolo avrà: Oggi, nella città di Davide, v’è nato un salvatore, che è Cristo, il Signore… E ad un tratto vi fu con l’angelo una moltitudine dell’esercito celeste, che lodava Iddio e diceva: Gloria a Dio ne’ luoghi altissimi, pace in terra fra gli uomini ch’Egli gradisce!» Gli angeli si rallegreranno dell’incarnazione del Figlio di Dio, e i nostri cuori resteranno freddi e indifferenti? Non lo permetta l’amore, non lo permetta la gratitudine, non permetterlo tu, anima mia!"
         ]
       },
       "autore_id": "winslow",
