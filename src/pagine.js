@@ -14,6 +14,8 @@ export default {
   "/libri/sera1": "Pensieri della sera – Volume primo: gennaio-giugno",
   "/libri/sera2.html": "Pensieri della sera – Volume secondo: luglio-dicembre",
   "/libri/sera2": "Pensieri della sera – Volume secondo: luglio-dicembre",
+  "/libri/seracompleta.html": "Pensieri della sera – Edizione completa: gennaio-dicembre",
+  "/libri/seracompleta": "Pensieri della sera – Edizione completa: gennaio-dicembre",
   "/autori/index.html": "Autori",
   "/autori/": "Autori",
   "/autori": "Autori",
